@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Review your TECHORA orders, purchase details and order statuses.">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>My Orders | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/orders.css">
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.classList.add("js-enabled");
+        })();
+    </script>
+
+    <script src="../../JS/public/orders.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         ANNOUNCEMENT BAR
+    ========================================= -->
+
+    <div class="announcement-bar">
+        <p>
+            Quality technology. Reliable service.
+            <a href="shop.html">Explore the store</a>
+        </p>
+    </div>
+
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <!-- BRAND -->
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+
+                <a href="shop.html">Shop</a>
+
+                <a href="../../index.html#categories">Categories</a>
+
+                <a href="compare.html">Compare Products</a>
+
+                <a href="repair.html">Repair Centre</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="support.html">Support</a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <!-- THEME TOGGLE -->
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle colour theme"
+                    title="Toggle colour theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                        <path
+                            d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+
+                </button>
+
+
+                <!-- ACCOUNT -->
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button account-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+                        <path
+                            d="M5 21a7 7 0 0 1 14 0"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </a>
+
+
+                <!-- MY ORDERS -->
+                <a
+                    href="orders.html"
+                    class="icon-button"
+                    aria-label="My Orders"
+                    title="My Orders"
+                    aria-current="page"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M7 3H17L21 7V21H3V3H7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M7 3V8H17V3M8 13H16M8 17H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+
+                </a>
+
+
+                <!-- SHOPPING CART -->
+                <a
+                    href="cart.html"
+                    class="icon-button cart-button"
+                    aria-label="Shopping cart"
+                    title="Shopping cart"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M3 4H5L7.2 15.1C7.3 15.6 7.8 16 8.3 16H17.5C18 16 18.5 15.6 18.6 15.1L20 8H6"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <circle cx="9" cy="20" r="1" fill="currentColor"/>
+                        <circle cx="17" cy="20" r="1" fill="currentColor"/>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         ORDERS PAGE
+    ========================================= -->
+
+    <main class="orders-page">
+
+        <div class="container orders-container">
+
+            <!-- BREADCRUMB -->
+            <div class="orders-breadcrumb">
+
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <span>My Orders</span>
+
+            </div>
+
+
+            <!-- PAGE HEADING -->
+            <section class="orders-heading">
+
+                <div>
+
+                    <p class="orders-eyebrow">YOUR PURCHASES</p>
+
+                    <h1>My Orders</h1>
+
+                    <p class="orders-intro">
+                        Review your purchases and keep track of your orders.
+                    </p>
+
+                </div>
+
+                <a href="shop.html" class="button button-primary">
+                    Continue Shopping
+                </a>
+
+            </section>
+
+
+            <!-- ORDER SUMMARY COUNTS -->
+            <section class="orders-overview" id="ordersOverview">
+
+                <article class="orders-overview-card">
+
+                    <span class="overview-label">Total Orders</span>
+
+                    <strong id="totalOrders">0</strong>
+
+                </article>
+
+
+                <article class="orders-overview-card">
+
+                    <span class="overview-label">Confirmed</span>
+
+                    <strong id="confirmedOrders">0</strong>
+
+                </article>
+
+
+                <article class="orders-overview-card">
+
+                    <span class="overview-label">Delivered</span>
+
+                    <strong id="deliveredOrders">0</strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- ORDER FILTERS -->
+            <section class="orders-toolbar" id="ordersToolbar">
+
+                <div class="orders-results">
+
+                    <h2>Order history</h2>
+
+                    <span id="ordersCount">0 orders</span>
+
+                </div>
+
+
+                <div class="orders-filter">
+
+                    <label for="orderStatusFilter">Filter by status</label>
+
+                    <select id="orderStatusFilter">
+
+                        <option value="all">All orders</option>
+
+                        <option value="Order confirmed">Order confirmed</option>
+
+                        <option value="Processing">Processing</option>
+
+                        <option value="Dispatched">Dispatched</option>
+
+                        <option value="Out for delivery">Out for delivery</option>
+
+                        <option value="Delivered">Delivered</option>
+
+                        <option value="Cancelled">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDERS LIST -->
+            <section class="orders-list" id="ordersList">
+                <!-- Orders rendered with JavaScript -->
+            </section>
+
+
+            <!-- EMPTY STATE -->
+            <section class="orders-empty" id="ordersEmpty" hidden>
+
+                <div class="orders-empty-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M11 20H53L49 52H15L11 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M23 25V17C23 12 27 8 32 8C37 8 41 12 41 17V25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M24 35H40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+
+                </div>
+
+                <h2 id="emptyOrdersTitle">No orders yet</h2>
+
+                <p id="emptyOrdersMessage">
+                    Your purchases will appear here after you place an order.
+                </p>
+
+                <a href="shop.html" class="button button-primary">
+                    Explore the Store
+                </a>
+
+            </section>
+
+
+            <!-- NO FILTER RESULTS -->
+            <section class="orders-empty" id="noFilteredOrders" hidden>
+
+                <div class="orders-empty-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <circle cx="28" cy="28" r="17" stroke="currentColor" stroke-width="2"/>
+                        <path d="M41 41L54 54" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M21 28H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+
+                </div>
+
+                <h2>No matching orders</h2>
+
+                <p>
+                    There are no orders with the selected status.
+                    Try another filter.
+                </p>
+
+                <button
+                    type="button"
+                    class="button button-secondary"
+                    id="clearOrderFilter"
+                >
+                    Clear Filter
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- BRAND -->
+                <div class="footer-brand">
+
+                    <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+                        </span>
+
+                        <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+                    </a>
+
+                    <p>
+                        Technology. Simplified.
+                        Quality technology and reliable device care.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="../../index.html">Home</a>
+
+                    <a href="shop.html">Shop</a>
+
+                    <a href="compare.html">Compare Products</a>
+
+                    <a href="about.html">About Us</a>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+                <div class="footer-column">
+
+                    <h3>Customer Care</h3>
+
+                    <a href="orders.html">My Orders</a>
+
+                    <a href="repair.html">Repair Centre</a>
+
+                    <a href="repair-tracking.html">Track a Repair</a>
+
+                    <a href="../customer/repairs.html">My Repair Bookings</a>
+
+                    <a href="support.html">Contact Support</a>
+
+                </div>
+
+
+                <!-- MY ACCOUNT -->
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="../customer/login.html">Sign In</a>
+
+                    <a href="../customer/register.html">Create Account</a>
+
+                    <a href="../customer/dashboard.html">My Dashboard</a>
+
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> TECHORA.
+                    Portfolio demonstration project.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

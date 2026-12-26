@@ -1,0 +1,771 @@
+/* ========================================
+   TECHORA - MY REPAIR BOOKINGS
+======================================== */
+
+
+/* ========================================
+   1. PAGE VARIABLES
+======================================== */
+
+.customer-repairs-page {
+    --repairs-bg: #F5F5F0;
+    --repairs-surface: #FFFFFF;
+    --repairs-text: #191D23;
+    --repairs-muted: #858C96;
+    --repairs-border: #E5E7E1;
+    --repairs-soft: #F0F1EB;
+    --repairs-input: #FFFFFF;
+
+    background: var(--repairs-bg);
+    color: var(--repairs-text);
+    min-height: 100vh;
+}
+
+[data-theme="dark"] .customer-repairs-page {
+    --repairs-bg: #191D23;
+    --repairs-surface: #222831;
+    --repairs-text: #F5F5F0;
+    --repairs-muted: #A2AAB4;
+    --repairs-border: #373F49;
+    --repairs-soft: #2B333D;
+    --repairs-input: #222831;
+    color-scheme: dark;
+}
+
+.customer-repairs-page main {
+    background: var(--repairs-bg);
+}
+
+.customer-repairs-page h1,
+.customer-repairs-page h2,
+.customer-repairs-page h3,
+.customer-repairs-page p {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+.customer-repairs-page .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.customer-repairs-page .header-container {
+    min-height: 76px;
+}
+
+.customer-repairs-page .main-nav a.active {
+    color: var(--color-primary);
+}
+
+.customer-repairs-page .icon-button {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.customer-repairs-page .icon-button svg {
+    width: 21px;
+    height: 21px;
+}
+
+.customer-repairs-page .cart-button {
+    position: relative;
+}
+
+.customer-repairs-page .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: 50px;
+    background: var(--color-primary);
+    color: #191D23;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   3. PAGE HERO
+======================================== */
+
+.repairs-hero {
+    padding: 38px 0 55px;
+    background: var(--repairs-surface);
+    border-bottom: 1px solid var(--repairs-border);
+}
+
+.repairs-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: var(--repairs-muted);
+    font-size: 13px;
+}
+
+.repairs-breadcrumb a {
+    color: var(--repairs-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.repairs-breadcrumb a:hover {
+    color: var(--repairs-text);
+}
+
+.repairs-hero-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.repairs-hero-content > div {
+    max-width: 650px;
+}
+
+.repairs-hero .section-eyebrow,
+.repairs-section-heading .section-eyebrow,
+.repair-help-card .section-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #777F89;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+[data-theme="dark"] .repairs-hero .section-eyebrow,
+[data-theme="dark"] .repairs-section-heading .section-eyebrow,
+[data-theme="dark"] .repair-help-card .section-eyebrow {
+    color: #A2AAB4;
+}
+
+.repairs-hero h1 {
+    margin-bottom: 14px;
+    color: var(--repairs-text);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.repairs-hero-content p {
+    max-width: 570px;
+    margin-bottom: 0;
+    color: var(--repairs-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.repairs-hero-content .button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   4. SUMMARY CARDS
+======================================== */
+
+.repair-summary-section {
+    padding: 35px 0 20px;
+}
+
+.repair-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.repair-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 112px;
+    padding: 22px;
+    background: var(--repairs-surface);
+    border: 1px solid var(--repairs-border);
+    border-radius: 14px;
+}
+
+.summary-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--repairs-soft);
+    color: var(--repairs-text);
+}
+
+.summary-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.summary-icon-active {
+    background: rgba(246, 190, 75, 0.14);
+    color: #D59A25;
+}
+
+.summary-icon-complete {
+    background: rgba(15, 157, 138, 0.13);
+    color: #0F9D8A;
+}
+
+.repair-summary-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summary-label {
+    color: var(--repairs-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.repair-summary-card strong {
+    color: var(--repairs-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* ========================================
+   5. REPAIR HISTORY SECTION
+======================================== */
+
+.my-repairs-section {
+    padding: 45px 0 75px;
+}
+
+.repairs-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.repairs-section-heading h2 {
+    margin-bottom: 9px;
+    color: var(--repairs-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.repairs-section-heading p {
+    margin-bottom: 0;
+    color: var(--repairs-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.repair-filter-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.repair-filter-wrapper label {
+    color: var(--repairs-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.repair-filter-wrapper select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 38px 0 13px;
+    border: 1px solid var(--repairs-border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--repairs-input);
+    color: var(--repairs-text);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+.repair-filter-wrapper select:focus {
+    border-color: var(--color-primary);
+}
+
+
+/* ========================================
+   6. REPAIR BOOKING CARDS
+======================================== */
+
+.repairs-list {
+    display: grid;
+    gap: 17px;
+}
+
+.repair-booking-card {
+    padding: 24px;
+    background: var(--repairs-surface);
+    border: 1px solid var(--repairs-border);
+    border-radius: 14px;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.repair-booking-card:hover {
+    border-color: rgba(198, 243, 106, 0.65);
+    transform: translateY(-2px);
+}
+
+.repair-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--repairs-border);
+}
+
+.repair-device-information {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.repair-device-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--repairs-soft);
+    color: var(--repairs-text);
+}
+
+.repair-device-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.repair-device-information h3 {
+    margin-bottom: 6px;
+    color: var(--repairs-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.repair-device-information p {
+    margin-bottom: 0;
+    color: var(--repairs-muted);
+    font-size: 12px;
+}
+
+.repair-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    max-width: 240px;
+    padding: 8px 11px;
+    border-radius: 50px;
+    background: var(--repairs-soft);
+    color: var(--repairs-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.repair-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #858C96;
+}
+
+.repair-status.status-active::before {
+    background: #D59A25;
+}
+
+.repair-status.status-completed::before {
+    background: #0F9D8A;
+}
+
+.repair-card-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 21px 0;
+}
+
+.repair-detail-item {
+    min-width: 0;
+}
+
+.repair-detail-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--repairs-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.repair-detail-item strong {
+    display: block;
+    color: var(--repairs-text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.repair-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--repairs-border);
+}
+
+.repair-reference {
+    color: var(--repairs-muted);
+    font-size: 12px;
+}
+
+.repair-reference strong {
+    color: var(--repairs-text);
+    font-weight: 700;
+}
+
+.repair-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.repair-card-actions .button {
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 12px;
+}
+
+.repair-card-actions .button-secondary {
+    border: 1px solid var(--repairs-border);
+    background: transparent;
+    color: var(--repairs-text);
+}
+
+.repair-card-actions .button-secondary:hover {
+    background: var(--repairs-soft);
+}
+
+
+/* ========================================
+   7. EMPTY STATES
+======================================== */
+
+.repairs-empty-state,
+.repairs-no-filter-results {
+    padding: 65px 25px;
+    border: 1px dashed var(--repairs-border);
+    border-radius: 14px;
+    background: var(--repairs-surface);
+    text-align: center;
+}
+
+.repairs-empty-state[hidden],
+.repairs-no-filter-results[hidden] {
+    display: none;
+}
+
+.empty-state-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    background: var(--repairs-soft);
+    color: var(--repairs-muted);
+}
+
+.empty-state-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.repairs-empty-state h3,
+.repairs-no-filter-results h3 {
+    margin-bottom: 10px;
+    color: var(--repairs-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.repairs-empty-state p,
+.repairs-no-filter-results p {
+    max-width: 450px;
+    margin: 0 auto 23px;
+    color: var(--repairs-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.repairs-no-filter-results .button {
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   8. SUPPORT BANNER
+======================================== */
+
+.repair-help-section {
+    padding: 0 0 75px;
+}
+
+.repair-help-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 38px;
+    border-radius: 16px;
+    background: #191D23;
+}
+
+.repair-help-card > div {
+    max-width: 620px;
+}
+
+.repair-help-card .section-eyebrow {
+    color: #C6F36A;
+}
+
+.repair-help-card h2 {
+    margin-bottom: 11px;
+    color: #FFFFFF;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.repair-help-card p {
+    margin-bottom: 0;
+    color: #B7BEC7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.repair-help-card .button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   9. FOOTER
+======================================== */
+
+.customer-repairs-page .site-footer {
+    border-top: 1px solid var(--repairs-border);
+    background: var(--repairs-surface);
+}
+
+.customer-repairs-page .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 90px;
+}
+
+.customer-repairs-page .footer-bottom p,
+.customer-repairs-page .footer-bottom > a:last-child {
+    margin: 0;
+    color: var(--repairs-muted);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.customer-repairs-page .footer-bottom > a:last-child:hover {
+    color: var(--repairs-text);
+}
+
+
+/* ========================================
+   10. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .repair-summary-grid {
+        gap: 13px;
+    }
+
+    .repair-summary-card {
+        padding: 17px;
+    }
+
+    .repair-card-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .repairs-hero {
+        padding: 30px 0 40px;
+    }
+
+    .repairs-hero-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .repairs-breadcrumb {
+        margin-bottom: 25px;
+    }
+
+    .repair-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .repair-summary-card {
+        min-height: 88px;
+    }
+
+    .repairs-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .repair-filter-wrapper {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .repair-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .repair-status {
+        max-width: 100%;
+    }
+
+    .repair-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .repair-card-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .repair-card-actions .button {
+        flex: 1;
+    }
+
+    .repair-help-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 28px;
+    }
+
+    .customer-repairs-page .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .repairs-hero h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .repairs-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .repair-booking-card {
+        padding: 17px;
+    }
+
+    .repair-device-information {
+        align-items: flex-start;
+    }
+
+    .repair-device-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .repair-device-information h3 {
+        font-size: 15px;
+    }
+
+    .repair-card-details {
+        grid-template-columns: 1fr 1fr;
+        gap: 17px 12px;
+    }
+
+    .repair-card-actions {
+        flex-direction: column;
+    }
+
+    .repair-card-actions .button {
+        width: 100%;
+        flex: auto;
+    }
+
+    .repairs-empty-state,
+    .repairs-no-filter-results {
+        padding: 45px 18px;
+    }
+
+    .repair-help-card {
+        padding: 23px;
+    }
+
+}

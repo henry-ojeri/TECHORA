@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Read customer reviews and ratings for TECHORA products or share your own product experience."
+    >
+
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>Product Reviews | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/home.css">
+    <link rel="stylesheet" href="../../CSS/public/reviews.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement-bar">
+        <p>
+            Technology. Simplified.
+            <span>Discover products and reliable device care.</span>
+        </p>
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="compare.html">Compare</a>
+                <a href="repair.html">Repair Centre</a>
+                <a href="support.html">Support</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="shop.html"
+                    class="icon-button"
+                    aria-label="Shop products"
+                    title="Shop products"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+                </a>
+
+
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21a8 8 0 0 1 16 0"></path>
+                    </svg>
+                </a>
+
+
+                <a
+                    href="cart.html"
+                    class="icon-button cart-button"
+                    aria-label="Shopping cart"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+                        <circle cx="10" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+
+                <button
+                    class="theme-toggle icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle colour theme"
+                >
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.42 1.42"></path>
+                        <path d="m17.65 17.65 1.42 1.42"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m4.93 19.07 1.42-1.42"></path>
+                        <path d="m17.65 6.35 1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>
+                    </svg>
+                </button>
+
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- BREADCRUMB -->
+
+    <section class="reviews-breadcrumb">
+
+        <div class="container">
+
+            <a href="../../index.html">Home</a>
+            <span>/</span>
+            <a href="shop.html">Shop</a>
+            <span>/</span>
+            <span>Product Reviews</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="reviews-hero">
+
+        <div class="container">
+
+            <p class="eyebrow">CUSTOMER EXPERIENCES</p>
+
+            <h1>Product Reviews & Ratings</h1>
+
+            <p class="reviews-hero-description">
+                Honest experiences help customers make better decisions.
+                Read what others think and share your own experience.
+            </p>
+
+
+            <div class="reviews-product-information" id="reviewsProductInformation">
+
+                <div class="reviews-product-context">
+
+                    <span>Reviewing:</span>
+
+                    <strong id="reviewsProductName">
+                        Loading product...
+                    </strong>
+
+                </div>
+
+                <a
+                    href="shop.html"
+                    id="reviewsBackToProduct"
+                    class="reviews-back-link"
+                >
+                    Back to product
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REVIEWS CONTENT -->
+
+    <main class="product-reviews-section">
+
+        <div class="container">
+
+            <div class="reviews-section-heading">
+
+                <p class="eyebrow">CUSTOMER FEEDBACK</p>
+
+                <h2>What Customers Are Saying</h2>
+
+                <p>
+                    Explore customer experiences or leave a review
+                    about this product.
+                </p>
+
+            </div>
+
+
+            <div class="reviews-layout">
+
+                <!-- REVIEW SUMMARY -->
+
+                <aside class="reviews-summary-card">
+
+                    <h3>Customer Rating</h3>
+
+                    <div class="review-average">
+
+                        <strong id="reviewAverageValue">0.0</strong>
+
+                        <div class="review-average-details">
+
+                            <div id="reviewAverageStars" aria-label="No ratings yet">
+                                ☆☆☆☆☆
+                            </div>
+
+                            <span id="reviewAverageCount">
+                                No reviews yet
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="review-summary-note">
+                        Ratings are calculated from the reviews
+                        submitted for this product.
+                    </p>
+
+                </aside>
+
+
+                <!-- REVIEW FORM -->
+
+                <section class="review-form-card">
+
+                    <h3>Write a Review</h3>
+
+                    <p class="review-form-intro">
+                        Share your experience with this product.
+                    </p>
+
+
+                    <form id="productReviewForm" class="review-form">
+
+                        <div class="review-field">
+
+                            <label for="reviewerName">Your Name</label>
+
+                            <input
+                                type="text"
+                                id="reviewerName"
+                                name="reviewerName"
+                                placeholder="Enter your name"
+                                maxlength="60"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="review-rating-field">
+
+                            <span class="review-rating-label">Your Rating</span>
+
+                            <div
+                                class="review-rating-buttons"
+                                id="reviewRatingButtons"
+                                role="group"
+                                aria-label="Select a rating"
+                            >
+                                <button type="button" data-rating="1" aria-label="1 star" aria-pressed="false">★</button>
+                                <button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button>
+                                <button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button>
+                                <button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button>
+                                <button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button>
+                            </div>
+
+                            <span id="reviewRatingHint" class="review-rating-hint">
+                                Select a star rating.
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-field">
+
+                            <label for="reviewTitle">Review Title</label>
+
+                            <input
+                                type="text"
+                                id="reviewTitle"
+                                name="reviewTitle"
+                                placeholder="Summarise your experience"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="review-field">
+
+                            <label for="reviewComment">Your Review</label>
+
+                            <textarea
+                                id="reviewComment"
+                                name="reviewComment"
+                                placeholder="Tell us what you think about this product..."
+                                maxlength="1000"
+                                rows="5"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div
+                            id="reviewFormMessage"
+                            class="review-message"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <button
+                            type="submit"
+                            class="button button-primary review-submit-button"
+                            id="submitProductReview"
+                        >
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- REVIEWS LIST -->
+
+                <section class="reviews-list-column">
+
+                    <div class="reviews-toolbar">
+
+                        <h3 id="reviewsListHeading">
+                            Customer Reviews (0)
+                        </h3>
+
+
+                        <div class="reviews-sort-wrapper">
+
+                            <label for="reviewsSort">Sort by</label>
+
+                            <select id="reviewsSort" class="reviews-sort">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="highest">Highest Rated</option>
+                                <option value="lowest">Lowest Rated</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="reviews-list" id="reviewsList">
+
+                        <div class="review-empty">
+
+                            <h4>No reviews yet</h4>
+
+                            <p>
+                                Be the first to share your experience
+                                with this product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+                        </span>
+
+                        <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+                    </a>
+
+                    <p>
+                        Technology. Simplified. Discover quality
+                        technology products and dependable device care.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Explore</h4>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="compare.html">Compare Products</a>
+                    <a href="repair.html">Repair Centre</a>
+                    <a href="about.html">About TECHORA</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Customer Care</h4>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repairs</a>
+                    <a href="support.html">Contact Support</a>
+                    <a href="support.html#faq">FAQs</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Account</h4>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">My Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span> TECHORA.
+                    All rights reserved.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../../JS/data/products.js" defer></script>
+    <script src="../../JS/public/reviews.js" defer></script>
+
+</body>
+</html>

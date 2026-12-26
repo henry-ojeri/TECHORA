@@ -1,0 +1,903 @@
+
+/* ========================================
+   TECHORA - CONTACT & SUPPORT STYLES
+======================================== */
+
+
+/* ========================================
+   1. PAGE VARIABLES
+======================================== */
+
+:root {
+    --support-background: #F5F5F0;
+    --support-surface: #FFFFFF;
+    --support-surface-soft: #F0F2EA;
+    --support-text: #191D23;
+    --support-muted: #777F89;
+    --support-border: #E3E5DF;
+    --support-input: #FFFFFF;
+    --support-success: #23845B;
+    --support-error: #C84B4B;
+}
+
+[data-theme="dark"] {
+    --support-background: #191D23;
+    --support-surface: #222830;
+    --support-surface-soft: #292F37;
+    --support-text: #F2F4F0;
+    --support-muted: #A1A8B1;
+    --support-border: #3A424C;
+    --support-input: #191F26;
+    --support-success: #70D4A4;
+    --support-error: #FF8585;
+}
+
+
+/* ========================================
+   2. GENERAL PAGE
+======================================== */
+
+.support-page {
+    overflow: hidden;
+    background: var(--support-background);
+    color: var(--support-text);
+}
+
+.support-page .section-padding {
+    padding: 90px 0;
+}
+
+
+/* All section headings use vertical alignment */
+
+.support-page .section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.support-page .section-heading .section-eyebrow {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    color: #8AAE35;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    line-height: 1.5;
+}
+
+[data-theme="dark"] .support-page .section-heading .section-eyebrow {
+    color: #C6F36A;
+}
+
+.support-page .section-heading h2 {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    color: var(--support-text);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.support-page .section-heading p {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: var(--support-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   3. HEADER
+======================================== */
+
+.support-page ~ .site-footer {
+    margin-top: 0;
+}
+
+.support-page .main-nav a.active {
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   4. SUPPORT HERO
+======================================== */
+
+.support-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 370px;
+    padding: 75px 0;
+    overflow: hidden;
+    background: #191D23;
+    color: #FFFFFF;
+}
+
+.support-hero::before {
+    position: absolute;
+    top: -180px;
+    right: -100px;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(198, 243, 106, 0.18);
+    border-radius: 50%;
+    content: "";
+}
+
+.support-hero::after {
+    position: absolute;
+    right: 20px;
+    bottom: -250px;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(198, 243, 106, 0.12);
+    border-radius: 50%;
+    content: "";
+}
+
+.support-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.support-eyebrow {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #C6F36A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.support-hero h1 {
+    max-width: 620px;
+    margin: 0 0 17px;
+    color: #FFFFFF;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.support-hero h1 span {
+    color: #C6F36A;
+}
+
+.support-hero p {
+    max-width: 520px;
+    margin-bottom: 27px;
+    color: #C3C8CE;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.support-hero .button {
+    min-height: 48px;
+}
+
+
+/* ========================================
+   5. SUPPORT OPTIONS
+======================================== */
+
+.support-options {
+    background: var(--support-background);
+}
+
+.support-options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.support-option-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 235px;
+    padding: 25px 22px;
+    border: 1px solid var(--support-border);
+    border-radius: 12px;
+    background: var(--support-surface);
+    color: var(--support-text);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.support-option-card:hover {
+    transform: translateY(-5px);
+    border-color: #A7D34D;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.support-option-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--support-surface-soft);
+    color: var(--support-text);
+    font-size: 22px;
+}
+
+.support-option-card h3 {
+    margin-bottom: 9px;
+    color: var(--support-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.support-option-card p {
+    margin-bottom: 18px;
+    color: var(--support-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.support-option-link {
+    margin-top: auto;
+    color: var(--support-text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   6. CONTACT SECTION
+======================================== */
+
+.support-contact {
+    background: var(--support-surface-soft);
+}
+
+.support-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.75fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.support-form-column {
+    min-width: 0;
+    padding: 38px;
+    border: 1px solid var(--support-border);
+    border-radius: 14px;
+    background: var(--support-surface);
+    color: var(--support-text);
+}
+
+
+/* Contact heading is left-aligned */
+
+.support-page .support-form-heading {
+    align-items: flex-start;
+    max-width: 100%;
+    margin: 0 0 32px;
+    text-align: left;
+}
+
+.support-page .support-form-heading .section-eyebrow {
+    width: auto;
+}
+
+.support-page .support-form-heading h2 {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 0 13px;
+    font-size: clamp(25px, 2.5vw, 32px);
+    line-height: 1.4;
+    letter-spacing: -0.7px;
+}
+
+.support-page .support-form-heading p {
+    max-width: 590px;
+}
+
+.support-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 20px;
+}
+
+.support-full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ========================================
+   7. FORM FIELDS
+======================================== */
+
+.support-page .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+}
+
+.support-page .form-group label {
+    color: var(--support-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.support-page .form-group label span {
+    color: var(--support-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.support-page .form-group input,
+.support-page .form-group select,
+.support-page .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid var(--support-border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--support-input);
+    color: var(--support-text);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.support-page .form-group textarea {
+    min-height: 155px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.support-page .form-group input::placeholder,
+.support-page .form-group textarea::placeholder {
+    color: var(--support-muted);
+    opacity: 0.85;
+}
+
+.support-page .form-group select option {
+    background: var(--support-surface);
+    color: var(--support-text);
+}
+
+.support-page .form-group input:focus,
+.support-page .form-group select:focus,
+.support-page .form-group textarea:focus {
+    border-color: #A7D34D;
+    box-shadow: 0 0 0 3px rgba(198, 243, 106, 0.17);
+}
+
+.support-page .form-group input:focus-visible,
+.support-page .form-group select:focus-visible,
+.support-page .form-group textarea:focus-visible {
+    outline: 2px solid #A7D34D;
+    outline-offset: 2px;
+}
+
+.form-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.form-label-row span {
+    color: var(--support-muted);
+    font-size: 11px;
+}
+
+.support-submit-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 51px;
+    margin-top: 25px;
+}
+
+.support-form-note {
+    max-width: 560px;
+    margin: 15px auto 0;
+    color: var(--support-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.support-form-error {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(200, 75, 75, 0.25);
+    border-radius: 7px;
+    background: rgba(200, 75, 75, 0.08);
+    color: var(--support-error);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.support-form-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   8. SUPPORT SIDEBAR
+======================================== */
+
+.support-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ticket-lookup-card,
+.support-info-card {
+    min-width: 0;
+    padding: 27px;
+    border: 1px solid var(--support-border);
+    border-radius: 12px;
+    background: var(--support-surface);
+    color: var(--support-text);
+}
+
+.ticket-lookup-card .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #8AAE35;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+[data-theme="dark"] .ticket-lookup-card .section-eyebrow {
+    color: #C6F36A;
+}
+
+.ticket-lookup-card h3,
+.support-info-card h3 {
+    margin-bottom: 11px;
+    color: var(--support-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ticket-lookup-card > p {
+    margin-bottom: 22px;
+    color: var(--support-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ticket-lookup-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.ticket-lookup-card input {
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid var(--support-border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--support-input);
+    color: var(--support-text);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+.ticket-lookup-card input::placeholder {
+    color: var(--support-muted);
+}
+
+.ticket-lookup-card input:focus {
+    border-color: #A7D34D;
+    box-shadow: 0 0 0 3px rgba(198, 243, 106, 0.17);
+}
+
+.ticket-lookup-card .button {
+    width: 100%;
+    min-height: 46px;
+}
+
+.ticket-lookup-result {
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid var(--support-border);
+    border-radius: 8px;
+    background: var(--support-surface-soft);
+    color: var(--support-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ticket-lookup-result[hidden] {
+    display: none;
+}
+
+.ticket-lookup-result strong {
+    display: block;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.ticket-lookup-result p {
+    margin-top: 6px;
+    color: var(--support-muted);
+}
+
+.ticket-lookup-result .ticket-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(198, 243, 106, 0.2);
+    color: var(--support-text);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.support-info-card h3 {
+    margin-bottom: 17px;
+}
+
+.support-info-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 17px;
+}
+
+.support-info-card li {
+    padding-left: 3px;
+    color: var(--support-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.support-info-card li::marker {
+    color: #A7D34D;
+}
+
+
+/* ========================================
+   9. SUCCESS MESSAGE
+======================================== */
+
+.support-success {
+    padding: 30px 0 5px;
+    color: var(--support-text);
+    text-align: center;
+}
+
+.support-success[hidden] {
+    display: none;
+}
+
+.support-success-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(35, 132, 91, 0.12);
+    color: var(--support-success);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.support-success .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--support-success);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.support-success h2 {
+    margin-bottom: 10px;
+    color: var(--support-text);
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.support-success > p {
+    max-width: 440px;
+    margin: 0 auto 24px;
+    color: var(--support-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.support-reference-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin: 0 auto 22px;
+    padding: 20px;
+    border: 1px dashed var(--support-border);
+    border-radius: 9px;
+    background: var(--support-surface-soft);
+}
+
+.support-reference-box span {
+    color: var(--support-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.support-reference-box strong {
+    color: var(--support-text);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.support-reference-box button {
+    border: 0;
+    background: transparent;
+    color: var(--support-muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.support-reference-box button:hover {
+    color: var(--support-text);
+}
+
+.support-success > .button {
+    min-height: 46px;
+}
+
+
+/* ========================================
+   10. FAQ SECTION
+======================================== */
+
+.support-faq {
+    background: var(--support-background);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 850px;
+    margin: 0 auto;
+    border-top: 1px solid var(--support-border);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--support-border);
+}
+
+.faq-item summary {
+    position: relative;
+    padding: 22px 40px 22px 4px;
+    color: var(--support-text);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    color: var(--support-text);
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    transform: translateY(-50%);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    max-width: 740px;
+    padding: 0 35px 21px 4px;
+    color: var(--support-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   11. LAPTOP LAYOUT
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .support-contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .support-form-column {
+        padding: 36px;
+    }
+
+    .support-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+}
+
+
+/* ========================================
+   12. TABLET
+======================================== */
+
+@media (max-width: 768px) {
+
+    .support-page .section-padding {
+        padding: 70px 0;
+    }
+
+    .support-hero {
+        min-height: 340px;
+        padding: 65px 0;
+    }
+
+    .support-hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .support-options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .support-form-column {
+        padding: 28px;
+    }
+
+    .support-form-grid {
+        gap: 20px 16px;
+    }
+
+    .support-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   13. MOBILE
+======================================== */
+
+@media (max-width: 560px) {
+
+    .support-page .section-padding {
+        padding: 58px 0;
+    }
+
+    .support-hero {
+        min-height: 330px;
+        padding: 55px 0;
+    }
+
+    .support-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .support-hero p {
+        font-size: 13px;
+    }
+
+    .support-options-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .support-option-card {
+        min-height: auto;
+        padding: 21px;
+    }
+
+    .support-option-icon {
+        margin-bottom: 14px;
+    }
+
+    .support-option-card p {
+        margin-bottom: 13px;
+    }
+
+    .support-form-column {
+        padding: 22px 17px;
+    }
+
+    .support-page .support-form-heading {
+        margin-bottom: 25px;
+    }
+
+    .support-page .support-form-heading h2 {
+        font-size: 25px;
+        line-height: 1.4;
+    }
+
+    .support-form-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .support-full-width {
+        grid-column: auto;
+    }
+
+    .support-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-lookup-card,
+    .support-info-card {
+        padding: 22px;
+    }
+
+    .faq-item summary {
+        padding-top: 19px;
+        padding-bottom: 19px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ========================================
+   14. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .support-option-card {
+        transition: none;
+    }
+
+    .support-option-card:hover {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Complete your TECHORA order securely.">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <title>Checkout | TECHORA</title>
+
+    <!-- Apply saved theme before page rendering -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.classList.add("js-enabled");
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/checkout.css">
+
+    <!-- Product catalogue must load before checkout.js -->
+    <script src="../../JS/data/products.js" defer></script>
+    <script src="../../JS/public/checkout.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement-bar">
+
+        <p>Good tech. Great service. All in one place.</p>
+
+        <a href="shop.html">
+            Continue shopping <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a
+                href="../../index.html"
+                class="brand-logo"
+                aria-label="TECHORA homepage"
+            >
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="compare.html">Compare</a>
+                <a href="repair.html">Repair Centre</a>
+                <a href="about.html">About Us</a>
+                <a href="orders.html">My Orders</a>
+                <a href="repair-tracking.html">Track a Repair</a>
+                <a href="support.html">Support</a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+                <!-- My Account -->
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21a8 8 0 0 1 16 0"></path>
+                    </svg>
+
+                </a>
+
+
+                <!-- Shopping Cart -->
+                <a
+                    href="cart.html"
+                    class="cart-button"
+                    aria-label="Shopping cart"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path>
+                        <circle cx="10" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <!-- Theme Toggle -->
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch colour theme"
+                    title="Switch colour theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- Mobile Menu -->
+                <button
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CHECKOUT CONTENT -->
+
+    <main class="checkout-page">
+
+        <div class="container">
+
+            <!-- BREADCRUMB -->
+
+            <nav class="checkout-breadcrumb" aria-label="Breadcrumb">
+
+                <a href="../../index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <a href="cart.html">Shopping Cart</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span aria-current="page">Checkout</span>
+
+            </nav>
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="checkout-heading">
+
+                <p class="eyebrow">ALMOST THERE</p>
+
+                <h1>Complete your order</h1>
+
+                <p>
+                    Provide your delivery details and select your preferred
+                    payment method to place your order.
+                </p>
+
+            </div>
+
+
+            <!-- CHECKOUT LAYOUT -->
+
+            <div class="checkout-layout">
+
+
+                <!-- CHECKOUT FORM -->
+
+                <section class="checkout-form-section">
+
+                    <form id="checkoutForm" novalidate>
+
+
+                        <!-- CUSTOMER INFORMATION -->
+
+                        <div class="checkout-section">
+
+                            <div class="checkout-section-heading">
+
+                                <span class="checkout-step">01</span>
+
+                                <div>
+                                    <h2>Contact information</h2>
+                                    <p>How can we reach you?</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="checkout-fields">
+
+                                <div class="form-field full-width">
+
+                                    <label for="customerName">
+                                        Full name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="customerName"
+                                        name="customerName"
+                                        placeholder="Enter your full name"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="customerEmail">
+                                        Email address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="customerEmail"
+                                        name="customerEmail"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="customerPhone">
+                                        Phone number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="customerPhone"
+                                        name="customerPhone"
+                                        placeholder="e.g. 08012345678"
+                                        autocomplete="tel"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DELIVERY INFORMATION -->
+
+                        <div class="checkout-section">
+
+                            <div class="checkout-section-heading">
+
+                                <span class="checkout-step">02</span>
+
+                                <div>
+                                    <h2>Delivery information</h2>
+                                    <p>Where should we deliver your order?</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="checkout-fields">
+
+                                <div class="form-field">
+
+                                    <label for="deliveryState">
+                                        State
+                                    </label>
+
+                                    <select
+                                        id="deliveryState"
+                                        name="deliveryState"
+                                        required
+                                    >
+
+                                        <option value="">Select your state</option>
+
+                                        <option value="Abia">Abia</option>
+                                        <option value="Adamawa">Adamawa</option>
+                                        <option value="Akwa Ibom">Akwa Ibom</option>
+                                        <option value="Anambra">Anambra</option>
+                                        <option value="Bauchi">Bauchi</option>
+                                        <option value="Bayelsa">Bayelsa</option>
+                                        <option value="Benue">Benue</option>
+                                        <option value="Borno">Borno</option>
+                                        <option value="Cross River">Cross River</option>
+                                        <option value="Delta">Delta</option>
+                                        <option value="Ebonyi">Ebonyi</option>
+                                        <option value="Edo">Edo</option>
+                                        <option value="Ekiti">Ekiti</option>
+                                        <option value="Enugu">Enugu</option>
+                                        <option value="Gombe">Gombe</option>
+                                        <option value="Imo">Imo</option>
+                                        <option value="Jigawa">Jigawa</option>
+                                        <option value="Kaduna">Kaduna</option>
+                                        <option value="Kano">Kano</option>
+                                        <option value="Katsina">Katsina</option>
+                                        <option value="Kebbi">Kebbi</option>
+                                        <option value="Kogi">Kogi</option>
+                                        <option value="Kwara">Kwara</option>
+                                        <option value="Lagos">Lagos</option>
+                                        <option value="Nasarawa">Nasarawa</option>
+                                        <option value="Niger">Niger</option>
+                                        <option value="Ogun">Ogun</option>
+                                        <option value="Ondo">Ondo</option>
+                                        <option value="Osun">Osun</option>
+                                        <option value="Oyo">Oyo</option>
+                                        <option value="Plateau">Plateau</option>
+                                        <option value="Rivers">Rivers</option>
+                                        <option value="Sokoto">Sokoto</option>
+                                        <option value="Taraba">Taraba</option>
+                                        <option value="Yobe">Yobe</option>
+                                        <option value="Zamfara">Zamfara</option>
+                                        <option value="FCT">Federal Capital Territory</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="deliveryCity">
+                                        City / Town
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="deliveryCity"
+                                        name="deliveryCity"
+                                        placeholder="Enter your city or town"
+                                        autocomplete="address-level2"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field full-width">
+
+                                    <label for="deliveryAddress">
+                                        Street address
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="deliveryAddress"
+                                        name="deliveryAddress"
+                                        placeholder="House number, street name and area"
+                                        autocomplete="street-address"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field full-width">
+
+                                    <label for="deliveryNote">
+                                        Delivery note
+                                        <span class="optional-label">Optional</span>
+                                    </label>
+
+                                    <textarea
+                                        id="deliveryNote"
+                                        name="deliveryNote"
+                                        rows="3"
+                                        placeholder="Additional directions or instructions for the delivery person"
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DELIVERY METHOD -->
+
+                            <div class="delivery-method-section">
+
+                                <h3>Choose delivery method</h3>
+
+                                <div class="delivery-options">
+
+                                    <label class="delivery-option">
+
+                                        <input
+                                            type="radio"
+                                            name="deliveryMethod"
+                                            value="standard"
+                                            checked
+                                        >
+
+                                        <span class="delivery-option-content">
+
+                                            <span class="delivery-option-top">
+                                                <strong>Standard delivery</strong>
+                                                <strong>₦2,500</strong>
+                                            </span>
+
+                                            <span class="delivery-option-description">
+                                                Regular delivery service
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="delivery-option">
+
+                                        <input
+                                            type="radio"
+                                            name="deliveryMethod"
+                                            value="express"
+                                        >
+
+                                        <span class="delivery-option-content">
+
+                                            <span class="delivery-option-top">
+                                                <strong>Express delivery</strong>
+                                                <strong>₦5,000</strong>
+                                            </span>
+
+                                            <span class="delivery-option-description">
+                                                Priority delivery service
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PAYMENT INFORMATION -->
+
+                        <div class="checkout-section">
+
+                            <div class="checkout-section-heading">
+
+                                <span class="checkout-step">03</span>
+
+                                <div>
+                                    <h2>Payment method</h2>
+                                    <p>Select how you would like to pay.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="payment-options">
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="card"
+                                        checked
+                                    >
+
+                                    <span class="payment-option-content">
+
+                                        <span class="payment-option-title">
+                                            Card payment
+                                        </span>
+
+                                        <span class="payment-option-description">
+                                            Pay with your debit or credit card.
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="bank-transfer"
+                                    >
+
+                                    <span class="payment-option-content">
+
+                                        <span class="payment-option-title">
+                                            Bank transfer
+                                        </span>
+
+                                        <span class="payment-option-description">
+                                            Pay directly through a bank transfer.
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="cash-on-delivery"
+                                    >
+
+                                    <span class="payment-option-content">
+
+                                        <span class="payment-option-title">
+                                            Cash on delivery
+                                        </span>
+
+                                        <span class="payment-option-description">
+                                            Pay when your order is delivered.
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PLACE ORDER -->
+
+                        <div class="checkout-submit-section">
+
+                            <button
+                                class="button button-primary checkout-submit-button"
+                                id="placeOrderButton"
+                                type="submit"
+                            >
+                                Place order <span aria-hidden="true">→</span>
+                            </button>
+
+
+                            <p class="checkout-terms">
+                                By placing your order, you agree to our
+                                terms and conditions.
+                            </p>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+                <!-- ORDER SUMMARY -->
+
+                <aside class="checkout-summary">
+
+                    <div class="checkout-summary-inner">
+
+                        <div class="checkout-summary-heading">
+
+                            <h2>Order summary</h2>
+
+                            <a href="cart.html">Edit cart</a>
+
+                        </div>
+
+
+                        <div class="checkout-items" id="checkoutItems">
+
+                            <p>Loading your order...</p>
+
+                        </div>
+
+
+                        <!-- PRICE BREAKDOWN -->
+
+                        <div class="checkout-price-breakdown">
+
+                            <div class="checkout-price-row">
+
+                                <span>Subtotal</span>
+
+                                <strong id="checkoutSubtotal">₦0</strong>
+
+                            </div>
+
+
+                            <div class="checkout-price-row">
+
+                                <span>Delivery</span>
+
+                                <strong id="checkoutDelivery">₦2,500</strong>
+
+                            </div>
+
+
+                            <div class="checkout-price-row checkout-total-row">
+
+                                <span>Total</span>
+
+                                <strong id="checkoutTotal">₦0</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SECURITY NOTE -->
+
+                        <div class="checkout-security">
+
+                            <span class="checkout-security-icon" aria-hidden="true">
+                                ✓
+                            </span>
+
+                            <div>
+
+                                <strong>Secure checkout</strong>
+
+                                <p>
+                                    Your order information is handled
+                                    with care.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+
+                <!-- FOOTER BRAND -->
+
+                <div class="footer-brand-column">
+
+                    <a
+                        href="../../index.html"
+                        class="brand-logo footer-brand"
+                        aria-label="TECHORA homepage"
+                    >
+
+                        <span class="brand-mark" aria-hidden="true">
+
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+
+                        </span>
+
+                        <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+                    </a>
+
+
+                    <p>
+                        Technology. Simplified. Your destination for
+                        quality devices and dependable device care.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop products</a>
+                    <a href="compare.html">Compare products</a>
+                    <a href="about.html">About us</a>
+                    <a href="repair.html">Repair Centre</a>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+
+                <div class="footer-column">
+
+                    <h3>Customer care</h3>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repairs</a>
+                    <a href="support.html">Contact Support</a>
+
+                </div>
+
+
+                <!-- ACCOUNT -->
+
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span>
+                    TECHORA. All rights reserved.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

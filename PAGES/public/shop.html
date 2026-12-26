@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Explore smartphones, tablets, computers, cameras, audio devices, accessories and more at TECHORA."
+    >
+    <meta name="theme-color" content="#F5F5F0">
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <title>Shop | TECHORA</title>
+
+    <!-- APPLY SAVED THEME -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme || (
+                systemPrefersDark ? "dark" : "light"
+            );
+
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.classList.add("js-enabled");
+        })();
+    </script>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/shop.css">
+
+    <!-- PRODUCT CATALOGUE -->
+    <script src="../../JS/data/products.js" defer></script>
+    <script src="../../JS/public/shop.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. ANNOUNCEMENT BAR
+    ========================================= -->
+
+    <div class="announcement-bar">
+
+        <p>Good tech. Great service. All in one place.</p>
+
+        <a href="repair.html">
+            Explore device care <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+
+    <!-- ========================================
+         2. HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <!-- TECHORA LOGO -->
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+
+                </span>
+
+                <span class="brand-wordmark">
+                    TECHORA<span>.</span>
+                </span>
+
+            </a>
+
+
+            <!-- MAIN NAVIGATION -->
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="shop.html" class="active-link" aria-current="page">
+                    Shop
+                </a>
+
+                <a href="../../index.html#categories">
+                    Categories
+                </a>
+
+                <a href="compare.html">
+                    Compare
+                </a>
+
+                <a href="repair.html">
+                    Repair Centre
+                </a>
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+                <a href="support.html">
+                    Support
+                </a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <!-- THEME TOGGLE -->
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch colour theme"
+                    title="Switch colour theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- SEARCH -->
+                <a
+                    href="#productSearch"
+                    class="icon-button search-button"
+                    aria-label="Go to product search"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+
+                </a>
+
+
+                <!-- CUSTOMER ACCOUNT -->
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button account-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21a7 7 0 0 1 14 0"></path>
+                    </svg>
+
+                </a>
+
+
+                <!-- MY ORDERS -->
+                <a
+                    href="orders.html"
+                    class="icon-button orders-button"
+                    aria-label="My orders"
+                    title="My orders"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M7 3H17L21 7V21H3V3H7Z"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linejoin="round"
+                        />
+
+                        <path
+                            d="M7 3V8H17V3M8 13H16M8 17H14"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </a>
+
+
+                <!-- SHOPPING CART -->
+                <a
+                    href="cart.html"
+                    class="cart-button"
+                    aria-label="Shopping cart"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path>
+                        <circle cx="10" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ========================================
+             3. SHOP INTRODUCTION
+        ========================================= -->
+
+        <section class="shop-intro">
+
+            <div class="container shop-intro-content">
+
+                <div>
+
+                    <p class="eyebrow">THE TECHORA STORE</p>
+
+                    <h1>
+                        Find your next <span>favourite.</span>
+                    </h1>
+
+                    <p class="shop-intro-description">
+                        From everyday essentials to devices that help you
+                        do more, explore technology that fits your lifestyle.
+                    </p>
+
+                </div>
+
+
+                <div class="shop-breadcrumb">
+
+                    <a href="../../index.html">Home</a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span>Shop</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             4. SHOP CONTENT
+        ========================================= -->
+
+        <section class="shop-section" id="products">
+
+            <div class="container">
+
+                <!-- SHOP TOOLBAR -->
+                <div class="shop-toolbar">
+
+                    <div class="shop-results">
+
+                        <p id="resultsCount" aria-live="polite">
+                            Loading products...
+                        </p>
+
+                    </div>
+
+
+                    <div class="shop-controls">
+
+                        <!-- SEARCH -->
+                        <label class="search-field">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-4-4"></path>
+                            </svg>
+
+                            <input
+                                type="search"
+                                id="productSearch"
+                                placeholder="Search products..."
+                                aria-label="Search products"
+                            >
+
+                        </label>
+
+
+                        <!-- SORTING -->
+                        <label class="sort-control">
+
+                            <span class="visually-hidden">
+                                Sort products
+                            </span>
+
+                            <select id="sortProducts">
+
+                                <option value="featured">Featured</option>
+
+                                <option value="price-low">
+                                    Price: Low to High
+                                </option>
+
+                                <option value="price-high">
+                                    Price: High to Low
+                                </option>
+
+                                <option value="name">
+                                    Name: A to Z
+                                </option>
+
+                            </select>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY FILTERS -->
+                <div class="shop-filters" aria-label="Filter products by category">
+
+                    <button
+                        class="filter-button active"
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true"
+                    >
+                        All products
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="smartphones" aria-pressed="false">
+                        Smartphones
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="tablets" aria-pressed="false">
+                        Tablets
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="computers" aria-pressed="false">
+                        Computers
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="peripherals" aria-pressed="false">
+                        Keyboards &amp; Mice
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="audio" aria-pressed="false">
+                        Audio
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="content-creation" aria-pressed="false">
+                        Content Creation
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="cameras" aria-pressed="false">
+                        Cameras
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="lighting" aria-pressed="false">
+                        Lighting
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="power" aria-pressed="false">
+                        Power &amp; Charging
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="gaming" aria-pressed="false">
+                        Gaming
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="storage" aria-pressed="false">
+                        Storage
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="networking" aria-pressed="false">
+                        Networking
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="office" aria-pressed="false">
+                        Office Equipment
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="accessories" aria-pressed="false">
+                        Accessories
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCTS -->
+                <div class="shop-product-grid" id="productGrid">
+
+                    <p class="product-loading-message">
+                        Loading products...
+                    </p>
+
+                </div>
+
+
+                <!-- EMPTY SEARCH RESULT -->
+                <div class="empty-products" id="emptyProducts" hidden>
+
+                    <div class="empty-products-icon">⌕</div>
+
+                    <h2>No products found</h2>
+
+                    <p>
+                        Try another search term or choose a different category.
+                    </p>
+
+                    <button
+                        class="button button-primary"
+                        id="resetFilters"
+                        type="button"
+                    >
+                        Reset filters
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             5. STORE SUPPORT
+        ========================================= -->
+
+        <section class="shop-support" id="shopSupport">
+
+            <div class="container shop-support-content">
+
+                <div>
+
+                    <p class="eyebrow">NEED A LITTLE HELP?</p>
+
+                    <h2>Not sure what to choose?</h2>
+
+                    <p>
+                        Explore our device care services or get in touch
+                        for assistance.
+                    </p>
+
+                </div>
+
+                <a href="repair.html" class="button button-dark">
+                    Explore device care <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         6. FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- BRAND INFORMATION -->
+                <div class="footer-brand-column">
+
+                    <a href="../../index.html" class="brand-logo footer-brand" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+
+                        </span>
+
+                        <span class="brand-wordmark">
+                            TECHORA<span>.</span>
+                        </span>
+
+                    </a>
+
+                    <p>
+                        Technology. Simplified. Your destination for
+                        quality devices and dependable device care.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop Products</a>
+                    <a href="compare.html">Compare Products</a>
+                    <a href="about.html">About Us</a>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+                <div class="footer-column">
+
+                    <h3>Customer Care</h3>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair.html">Repair Centre</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repairs</a>
+                    <a href="support.html">Contact Support</a>
+                    <a href="support.html">FAQs</a>
+
+                </div>
+
+
+                <!-- MY ACCOUNT -->
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">My Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span>
+                    TECHORA. All rights reserved.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

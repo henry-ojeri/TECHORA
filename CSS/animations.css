@@ -1,0 +1,107 @@
+/* ========================================
+   TECHORA - ANIMATIONS
+======================================== */
+
+/* Hero content entrance */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+   Product entrance animation.
+
+   IMPORTANT:
+   Do not animate transform here.
+   The product images have their own rotations
+   in home.css. Animating transform here would
+   override those rotations.
+*/
+@keyframes productEnter {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Hero text */
+.js-enabled .hero-eyebrow {
+    animation: fadeUp 0.7s ease both;
+}
+
+.js-enabled .hero-content h1 {
+    animation: fadeUp 0.8s ease 0.1s both;
+}
+
+.js-enabled .hero-description {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.js-enabled .hero-actions {
+    animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.js-enabled .hero-note {
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+/* Hero product images */
+.js-enabled .laptop-product {
+    animation: productEnter 0.9s ease 0.2s both;
+}
+
+.js-enabled .phone-product {
+    animation: productEnter 0.9s ease 0.45s both;
+}
+
+.js-enabled .headphones-product {
+    animation: productEnter 0.9s ease 0.7s both;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.js-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

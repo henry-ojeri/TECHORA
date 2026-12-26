@@ -1,0 +1,173 @@
+/* ========================================
+   TECHORA - GLOBAL STYLES
+======================================== */
+
+/* Theme variables */
+:root {
+    color-scheme: light;
+
+    --color-primary: #C6F36A;
+    --color-background: #F5F5F0;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #ECEDE6;
+
+    --color-text: #191D23;
+    --color-text-secondary: #555D66;
+    --color-muted: #858C96;
+    --color-border: #E0E2DA;
+
+    --color-dark: #191D23;
+    --color-white: #FFFFFF;
+
+    --font-heading: "Manrope", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    --container-width: 1200px;
+    --section-spacing: 100px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-background: #191D23;
+    --color-surface: #222830;
+    --color-surface-secondary: #2B333D;
+
+    --color-text: #F5F5F0;
+    --color-text-secondary: #C1C6CC;
+    --color-muted: #929BA5;
+    --color-border: #39424C;
+
+    --color-dark: #F5F5F0;
+    --color-white: #191D23;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-width: 320px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+svg {
+    display: block;
+}
+
+/* Shared container */
+.container {
+    width: min(100% - 48px, var(--container-width));
+    margin-inline: auto;
+}
+
+/* Shared sections */
+.section {
+    padding-block: var(--section-spacing);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+h1 {
+    font-size: clamp(3rem, 6vw, 5.6rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+p {
+    color: var(--color-text-secondary);
+}
+
+/* Small section labels */
+.eyebrow {
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+}
+
+/* Selection */
+::selection {
+    color: var(--color-dark);
+    background: var(--color-primary);
+}
+
+/* Focus visibility */
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* Responsive container */
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 36px, var(--container-width));
+    }
+
+    :root {
+        --section-spacing: 72px;
+    }
+}

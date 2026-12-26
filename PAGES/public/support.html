@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Get help with TECHORA orders, payments, deliveries, products and device repairs."
+    >
+
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>Contact & Support | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/public/support.css">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("techora-theme");
+            const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || preferredTheme
+            );
+        })();
+    </script>
+
+    <script src="../../JS/public/support.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+
+                </span>
+
+                <span class="brand-wordmark">
+                    TECHORA<span>.</span>
+                </span>
+
+            </a>
+
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="compare.html">Compare</a>
+                <a href="repair.html">Repair Centre</a>
+                <a href="about.html">About Us</a>
+                <a href="orders.html">My Orders</a>
+                <a href="repair-tracking.html">Track a Repair</a>
+                <a href="support.html" class="active" aria-current="page">Support</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21C4 16.6 7.6 14 12 14C16.4 14 20 16.6 20 21"/>
+                    </svg>
+                </a>
+
+
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch theme"
+                    title="Switch theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+
+                </button>
+
+
+                <a href="cart.html" class="icon-button cart-button" aria-label="Shopping cart">
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 3H5L7.2 14.2A2 2 0 0 0 9.16 16H18.5A2 2 0 0 0 20.46 14.39L22 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="10" cy="21" r="1" fill="currentColor"/>
+                        <circle cx="18" cy="21" r="1" fill="currentColor"/>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="support-page">
+
+        <!-- SUPPORT HERO -->
+        <section class="support-hero">
+
+            <div class="container">
+
+                <div class="support-hero-content">
+
+                    <span class="support-eyebrow">
+                        WE'RE HERE TO HELP
+                    </span>
+
+                    <h1>
+                        How can we
+                        <span>help you?</span>
+                    </h1>
+
+                    <p>
+                        Have a question about an order, a device repair
+                        or a product? Tell us what you need help with.
+                    </p>
+
+                    <a href="#contactForm" class="button button-primary">
+                        Contact Support
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK SUPPORT OPTIONS -->
+        <section class="support-options section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        SUPPORT OPTIONS
+                    </span>
+
+                    <h2>
+                        What do you need help with?
+                    </h2>
+
+                    <p>
+                        Choose the area that best describes your request.
+                    </p>
+
+                </div>
+
+
+                <div class="support-options-grid">
+
+                    <a href="orders.html" class="support-option-card">
+
+                        <span class="support-option-icon">📦</span>
+
+                        <h3>Orders & Delivery</h3>
+
+                        <p>
+                            Questions about purchases, order status
+                            and deliveries.
+                        </p>
+
+                        <span class="support-option-link">
+                            View my orders →
+                        </span>
+
+                    </a>
+
+
+                    <a href="repair.html" class="support-option-card">
+
+                        <span class="support-option-icon">🔧</span>
+
+                        <h3>Device Repairs</h3>
+
+                        <p>
+                            Get help with repair bookings, diagnostics
+                            and device servicing.
+                        </p>
+
+                        <span class="support-option-link">
+                            Book a repair →
+                        </span>
+
+                    </a>
+
+
+                    <a href="shop.html" class="support-option-card">
+
+                        <span class="support-option-icon">💻</span>
+
+                        <h3>Products & Devices</h3>
+
+                        <p>
+                            Questions about product features,
+                            specifications and availability.
+                        </p>
+
+                        <span class="support-option-link">
+                            Explore products →
+                        </span>
+
+                    </a>
+
+
+                    <a href="repair-tracking.html" class="support-option-card">
+
+                        <span class="support-option-icon">📍</span>
+
+                        <h3>Track a Repair</h3>
+
+                        <p>
+                            Check the progress of a previously
+                            submitted repair booking.
+                        </p>
+
+                        <span class="support-option-link">
+                            Track repair →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT FORM AND TICKET LOOKUP -->
+        <section class="support-contact section-padding" id="contactForm">
+
+            <div class="container">
+
+                <div class="support-contact-layout">
+
+                    <!-- CONTACT FORM -->
+                    <div class="support-form-column">
+
+                        <div class="section-heading support-form-heading">
+
+                            <span class="section-eyebrow">
+                                SEND US A MESSAGE
+                            </span>
+
+                            <h2>
+                                Submit a support request
+                            </h2>
+
+                            <p>
+                                Describe the issue you're experiencing.
+                                Include relevant details so your request
+                                can be understood.
+                            </p>
+
+                        </div>
+
+
+                        <form id="supportForm" novalidate>
+
+                            <div class="support-form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="customerName">
+                                        Full name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="customerName"
+                                        name="customerName"
+                                        placeholder="Enter your full name"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="customerEmail">
+                                        Email address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="customerEmail"
+                                        name="customerEmail"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="customerPhone">
+                                        Phone number
+                                        <span>(Optional)</span>
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="customerPhone"
+                                        name="customerPhone"
+                                        placeholder="Enter your phone number"
+                                        autocomplete="tel"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="supportCategory">
+                                        Support category
+                                    </label>
+
+                                    <select
+                                        id="supportCategory"
+                                        name="supportCategory"
+                                        required
+                                    >
+
+                                        <option value="">Select a category</option>
+                                        <option value="Orders & Delivery">Orders & Delivery</option>
+                                        <option value="Payments">Payments</option>
+                                        <option value="Products & Devices">Products & Devices</option>
+                                        <option value="Device Repairs">Device Repairs</option>
+                                        <option value="Returns & Refunds">Returns & Refunds</option>
+                                        <option value="Account & Security">Account & Security</option>
+                                        <option value="Other">Other</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group support-full-width">
+
+                                    <label for="referenceNumber">
+                                        Order or repair reference
+                                        <span>(Optional)</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="referenceNumber"
+                                        name="referenceNumber"
+                                        placeholder="e.g. TECH-20261226-123456"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group support-full-width">
+
+                                    <label for="supportSubject">
+                                        Subject
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="supportSubject"
+                                        name="supportSubject"
+                                        placeholder="Briefly describe your issue"
+                                        maxlength="100"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group support-full-width">
+
+                                    <div class="form-label-row">
+
+                                        <label for="supportMessage">
+                                            How can we help?
+                                        </label>
+
+                                        <span id="messageCount">
+                                            0 / 1000
+                                        </span>
+
+                                    </div>
+
+                                    <textarea
+                                        id="supportMessage"
+                                        name="supportMessage"
+                                        rows="6"
+                                        maxlength="1000"
+                                        placeholder="Explain your issue or question..."
+                                        required
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+
+                            <p
+                                class="support-form-error"
+                                id="supportFormError"
+                                role="alert"
+                                hidden
+                            ></p>
+
+
+                            <button
+                                class="button button-primary support-submit-button"
+                                id="supportSubmitButton"
+                                type="submit"
+                            >
+                                Submit Support Request
+                            </button>
+
+
+                            <p class="support-form-note">
+                                This portfolio demonstration stores requests
+                                locally in your browser. It does not send
+                                messages to a real support team.
+                            </p>
+
+                        </form>
+
+
+                        <!-- SUCCESS MESSAGE -->
+                        <div
+                            class="support-success"
+                            id="supportSuccess"
+                            hidden
+                            aria-live="polite"
+                        >
+
+                            <div class="support-success-icon">
+                                ✓
+                            </div>
+
+                            <span class="section-eyebrow">
+                                REQUEST SUBMITTED
+                            </span>
+
+                            <h2>
+                                Your request has been recorded.
+                            </h2>
+
+                            <p>
+                                Keep your support reference safe.
+                                You can use it to look up this request
+                                in this browser.
+                            </p>
+
+
+                            <div class="support-reference-box">
+
+                                <span>SUPPORT REFERENCE</span>
+
+                                <strong id="supportReference">
+                                    TECH-SUP-000000
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    id="copySupportReference"
+                                >
+                                    Copy reference
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                class="button button-primary"
+                                type="button"
+                                id="newSupportRequest"
+                            >
+                                Submit Another Request
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TICKET LOOKUP -->
+                    <aside class="support-sidebar">
+
+                        <div class="ticket-lookup-card">
+
+                            <span class="section-eyebrow">
+                                ALREADY CONTACTED US?
+                            </span>
+
+                            <h3>
+                                Find your support request
+                            </h3>
+
+                            <p>
+                                Enter the reference number you received
+                                after submitting a request.
+                            </p>
+
+
+                            <form id="ticketLookupForm">
+
+                                <div class="form-group">
+
+                                    <label for="ticketReference">
+                                        Support reference
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="ticketReference"
+                                        placeholder="TECH-SUP-..."
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <button class="button button-primary" type="submit">
+                                    Find Request
+                                </button>
+
+                            </form>
+
+
+                            <div
+                                class="ticket-lookup-result"
+                                id="ticketLookupResult"
+                                hidden
+                                aria-live="polite"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="support-info-card">
+
+                            <h3>
+                                Before you contact us
+                            </h3>
+
+                            <ul>
+
+                                <li>
+                                    Keep your order or repair reference
+                                    available where relevant.
+                                </li>
+
+                                <li>
+                                    Describe the issue clearly.
+                                </li>
+
+                                <li>
+                                    Include the device model when asking
+                                    about a technical problem.
+                                </li>
+
+                                <li>
+                                    Avoid sharing passwords or payment
+                                    card details.
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FREQUENTLY ASKED QUESTIONS -->
+        <section class="support-faq section-padding" id="faq">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        COMMON QUESTIONS
+                    </span>
+
+                    <h2>
+                        Frequently asked questions
+                    </h2>
+
+                    <p>
+                        Some answers to questions customers commonly ask.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How can I check my order status?
+                        </summary>
+
+                        <p>
+                            Visit the My Orders page to view orders saved
+                            in your browser. Select an order to view its
+                            details and current demo status.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How do I book a device repair?
+                        </summary>
+
+                        <p>
+                            Visit the Repair Centre, provide your device
+                            details, describe the fault and choose your
+                            preferred service method.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How can I track my repair?
+                        </summary>
+
+                        <p>
+                            Open the Repair Tracking page and enter the
+                            reference number generated when you submitted
+                            your repair booking.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I cancel or change an order?
+                        </summary>
+
+                        <p>
+                            In a real TECHORA service, customers would
+                            contact support with their order reference.
+                            This demonstration does not process real
+                            cancellations or order changes.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            What payment methods are available?
+                        </summary>
+
+                        <p>
+                            The checkout page demonstrates card payment,
+                            bank transfer and cash on delivery selections.
+                            No real payment is processed by this
+                            portfolio project.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Where can I find my support reference?
+                        </summary>
+
+                        <p>
+                            A unique reference is displayed after a
+                            support request is submitted. Keep it so
+                            you can look up the request later in the
+                            same browser.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+
+                        </span>
+
+                        <span class="brand-wordmark">
+                            TECHORA<span>.</span>
+                        </span>
+
+                    </a>
+
+                    <p>
+                        Technology. Simplified.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="compare.html">Compare Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="repair.html">Repair Centre</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Customer Care</h3>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repair Bookings</a>
+                    <a href="support.html">Contact Support</a>
+                    <a href="support.html#faq">FAQs</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> TECHORA.
+                    Portfolio demonstration.
+                </p>
+
+                <p>
+                    Technology. Simplified.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

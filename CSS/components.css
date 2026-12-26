@@ -1,0 +1,825 @@
+
+/* ========================================
+   TECHORA - REUSABLE COMPONENTS
+======================================== */
+
+
+/* ========================================
+   1. BRAND LOGO
+======================================== */
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--color-primary);
+    color: #191D23;
+}
+
+.brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.brand-wordmark {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.brand-wordmark span {
+    color: #9CCB43;
+}
+
+
+/* ========================================
+   2. ANNOUNCEMENT BAR
+======================================== */
+
+.announcement-bar {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 24px;
+    background: #191D23;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 0.72rem;
+}
+
+.announcement-bar p {
+    color: #FFFFFF;
+    font-size: inherit;
+}
+
+.announcement-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-primary);
+    font-weight: 700;
+    transition: gap 0.2s ease;
+}
+
+.announcement-bar a:hover {
+    gap: 9px;
+}
+
+
+/* ========================================
+   3. SITE HEADER
+======================================== */
+
+.site-header {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    width: 100%;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-container {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.main-nav a {
+    position: relative;
+    padding-block: 10px;
+    color: var(--color-text-secondary);
+    font-size: 0.81rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.main-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background: var(--color-primary);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active-link {
+    color: var(--color-text);
+}
+
+.main-nav a:hover::after,
+.main-nav a.active-link::after {
+    transform: scaleX(1);
+}
+
+
+/* Header actions */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.header-actions .icon-button,
+.header-actions .cart-button {
+    width: 42px;
+    height: 42px;
+}
+
+.header-actions .cart-button {
+    color: var(--color-text);
+}
+
+.header-actions .cart-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.menu-toggle span {
+    width: 20px;
+    height: 2px;
+    display: block;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+        transform 0.25s ease,
+        width 0.25s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+.button {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--color-primary);
+    color: #191D23;
+}
+
+.button-primary:hover {
+    background: #B5E650;
+}
+
+.button-secondary {
+    border-color: var(--color-border);
+    background: transparent;
+    color: var(--color-text);
+}
+
+.button-secondary:hover {
+    border-color: var(--color-text);
+}
+
+.button-dark {
+    background: #191D23;
+    color: #FFFFFF;
+}
+
+.button-dark:hover {
+    background: #303741;
+}
+
+
+/* ========================================
+   5. SECTION HEADINGS
+======================================== */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    margin-top: 12px;
+}
+
+.section-description {
+    max-width: 500px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: gap 0.25s ease;
+}
+
+.text-link:hover {
+    gap: 16px;
+}
+
+
+/* ========================================
+   6. ICON BUTTONS
+======================================== */
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.icon-button:hover {
+    background: var(--color-surface-secondary);
+    transform: translateY(-2px);
+}
+
+.icon-button svg,
+.cart-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   7. THEME TOGGLE
+======================================== */
+
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+.sun-icon {
+    display: none;
+}
+
+.moon-icon {
+    display: block;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: block;
+}
+
+[data-theme="dark"] .moon-icon {
+    display: none;
+}
+
+
+/* ========================================
+   8. CART
+======================================== */
+
+.cart-button {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: background-color 0.25s ease;
+}
+
+.cart-button:hover {
+    background: var(--color-surface-secondary);
+}
+
+.cart-count {
+    position: absolute;
+    top: -2px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    padding-inline: 4px;
+    border-radius: 50px;
+    background: var(--color-primary);
+    color: #191D23;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   9. PRODUCT CARDS
+======================================== */
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    position: relative;
+    height: 280px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--color-surface-secondary);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-label {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: 14px;
+    padding: 6px 10px;
+    background: var(--color-primary);
+    color: #191D23;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.product-image .wishlist-button {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    line-height: 1;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.product-image .wishlist-button:hover {
+    transform: scale(1.1);
+}
+
+.product-image .wishlist-button.is-liked {
+    color: #E44D67;
+}
+
+.product-details {
+    padding-top: 18px;
+}
+
+.product-category {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.product-details h3 {
+    margin-top: 6px;
+    font-size: 1.05rem;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.product-price {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.add-to-cart {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #191D23;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.add-to-cart:hover {
+    transform: rotate(90deg);
+    background: #B5E650;
+}
+
+.add-to-cart.added {
+    background: #191D23;
+    color: #FFFFFF;
+    font-size: 1rem;
+}
+
+
+/* ========================================
+   10. SITE FOOTER
+======================================== */
+
+.site-footer {
+    padding-top: 75px;
+    background: #191D23;
+    color: #FFFFFF;
+}
+
+.site-footer p {
+    color: #AEB5BE;
+}
+
+.site-footer a {
+    color: #AEB5BE;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: var(--color-primary);
+}
+
+.site-footer .brand-wordmark {
+    color: #FFFFFF;
+}
+
+.site-footer .brand-mark {
+    background: var(--color-primary);
+    color: #191D23;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
+    gap: 55px;
+    padding-bottom: 65px;
+}
+
+.footer-brand-column {
+    max-width: 300px;
+}
+
+.footer-brand-column > p {
+    max-width: 280px;
+    margin-top: 20px;
+    font-size: 0.84rem;
+    line-height: 1.9;
+}
+
+.footer-column {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+    color: #FFFFFF;
+    font-size: 0.91rem;
+    letter-spacing: 0;
+}
+
+.footer-column a,
+.footer-column p {
+    font-size: 0.79rem;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid #343B44;
+}
+
+.footer-bottom p {
+    font-size: 0.73rem;
+}
+
+
+/* ========================================
+   11. CART ANIMATION
+======================================== */
+
+.cart-button.is-bouncing {
+    animation: cartBounce 0.4s ease;
+}
+
+@keyframes cartBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.2);
+    }
+
+    70% {
+        transform: scale(0.95);
+    }
+}
+
+
+/* ========================================
+   12. RESPONSIVE COMPONENTS
+======================================== */
+
+@media (max-width: 1000px) {
+    .header-container {
+        gap: 20px;
+    }
+
+    .main-nav {
+        gap: 20px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+        max-width: 400px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .header-container {
+        min-height: 72px;
+        gap: 12px;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-background);
+        box-shadow: 0 14px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .main-nav.is-open,
+    .main-nav.active,
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .main-nav a::after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 38px 30px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 520px) {
+    .announcement-bar {
+        flex-wrap: wrap;
+        gap: 3px 7px;
+        padding-inline: 12px;
+        font-size: 0.66rem;
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-wordmark {
+        font-size: 1rem;
+    }
+
+    .brand-logo {
+        gap: 9px;
+    }
+
+    .header-container {
+        gap: 6px;
+    }
+
+    .header-actions {
+        gap: 2px;
+    }
+
+    .header-actions .icon-button,
+    .header-actions .cart-button,
+    .menu-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-actions .icon-button svg,
+    .header-actions .cart-button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .button {
+        min-height: 48px;
+        padding-inline: 18px;
+        font-size: 0.82rem;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+
+    .site-footer {
+        padding-top: 55px;
+    }
+
+    .footer-main {
+        gap: 35px 20px;
+        padding-bottom: 45px;
+    }
+
+    .footer-brand-column > p {
+        font-size: 0.8rem;
+    }
+
+    .footer-column h3 {
+        font-size: 0.85rem;
+    }
+
+    .footer-column a,
+    .footer-column p {
+        font-size: 0.74rem;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding-block: 18px;
+    }
+}
+
+
+/* ========================================
+   13. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header *,
+    .site-footer *,
+    .button,
+    .icon-button,
+    .product-image img {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

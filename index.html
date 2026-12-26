@@ -1,0 +1,1133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Shop quality smartphones, tablets, computers, audio devices, cameras, accessories and discover reliable device repair services with TECHORA."
+    >
+
+    <meta name="theme-color" content="#F5F5F0">
+
+    <link rel="icon" type="image/svg+xml" href="ASSETS/logo/favicon.svg">
+
+    <title>TECHORA | Technology. Simplified.</title>
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.classList.add("js-enabled");
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/components.css">
+    <link rel="stylesheet" href="CSS/animations.css">
+    <link rel="stylesheet" href="CSS/public/home.css">
+
+    <!-- PRODUCT CATALOGUE -->
+    <script src="JS/data/products.js" defer></script>
+    <script src="JS/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. ANNOUNCEMENT BAR
+    ========================================= -->
+
+    <div class="announcement-bar">
+
+        <p>Good tech. Great service. All in one place.</p>
+
+        <a href="PAGES/public/repair.html">
+            Explore device care <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+
+    <!-- ========================================
+         2. HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="PAGES/public/shop.html">Shop</a>
+
+                <a href="#categories">Categories</a>
+
+                <a href="PAGES/public/compare.html">Compare</a>
+
+                <a href="PAGES/public/repair.html">Repair Centre</a>
+
+                <a href="PAGES/public/about.html">About Us</a>
+
+                <a href="PAGES/public/support.html">Support</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <!-- THEME TOGGLE -->
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch colour theme"
+                    title="Switch colour theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- SEARCH -->
+                <a
+                    href="PAGES/public/shop.html"
+                    class="icon-button search-button"
+                    aria-label="Search products"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+
+                </a>
+
+
+                <!-- CUSTOMER ACCOUNT -->
+                <a
+                    href="PAGES/customer/dashboard.html"
+                    class="icon-button account-button"
+                    aria-label="My account"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21a7 7 0 0 1 14 0"></path>
+                    </svg>
+
+                </a>
+
+
+                <!-- MY ORDERS -->
+                <a
+                    href="PAGES/public/orders.html"
+                    class="icon-button orders-button"
+                    aria-label="My orders"
+                    title="My orders"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M7 3H17L21 7V21H3V3H7Z"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linejoin="round"
+                        />
+
+                        <path
+                            d="M7 3V8H17V3M8 13H16M8 17H14"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </a>
+
+
+                <!-- SHOPPING CART -->
+                <a
+                    href="PAGES/public/cart.html"
+                    class="cart-button"
+                    aria-label="Shopping cart"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path>
+                        <circle cx="10" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+                <button
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ========================================
+             3. HERO SECTION
+        ========================================= -->
+
+        <section class="hero-section">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <p class="eyebrow hero-eyebrow">WELCOME TO TECHORA</p>
+
+                    <h1>
+                        Good tech.<br>
+                        <span>Better living.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover devices that make everyday life easier.
+                        From the latest gadgets to dependable device care,
+                        everything you need is right here.
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <a href="PAGES/public/shop.html" class="button button-primary">
+                            Explore products <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="PAGES/public/repair.html" class="button button-secondary">
+                            Explore device care
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-note">
+
+                        <span class="hero-note-line"></span>
+
+                        <p>Technology, retail and device care in one place.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-showcase" aria-label="Featured technology products">
+
+                    <div class="showcase-glow"></div>
+
+
+                    <div class="showcase-product laptop-product">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"
+                            alt="Modern laptop"
+                        >
+
+                    </div>
+
+
+                    <div class="showcase-product phone-product">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=85"
+                            alt="Modern smartphone"
+                        >
+
+                    </div>
+
+
+                    <div class="showcase-product headphones-product">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
+                            alt="Wireless headphones"
+                        >
+
+                    </div>
+
+
+                    <span class="showcase-number">01 / 03</span>
+
+                    <span class="showcase-caption">MADE FOR EVERYDAY LIFE</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             4. CATEGORY RIBBON
+        ========================================= -->
+
+        <section class="category-ribbon" aria-label="Popular categories">
+
+            <div class="container category-ribbon-inner">
+
+                <a href="PAGES/public/shop.html">Smartphones <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Tablets <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Computers <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Keyboards & Mice <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Audio <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Cameras <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Gaming <span>↗</span></a>
+
+                <a href="PAGES/public/shop.html">Accessories <span>↗</span></a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             5. CATEGORIES
+        ========================================= -->
+
+        <section class="section categories-section" id="categories">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div>
+
+                        <p class="eyebrow">FIND YOUR NEXT DEVICE</p>
+
+                        <h2>Explore our categories</h2>
+
+                    </div>
+
+
+                    <a href="PAGES/public/shop.html" class="text-link">
+                        View all categories <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+
+
+                <div class="category-grid">
+
+
+                    <!-- SMARTPHONES -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85"
+                                alt="Smartphone"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Smartphones</h3>
+                                <p>Everyday essentials</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- TABLETS -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85"
+                                alt="Tablet device"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Tablets</h3>
+                                <p>Portable productivity</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- COMPUTERS -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85"
+                                alt="Laptop computer"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Computers</h3>
+                                <p>Laptops and desktops</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- PERIPHERALS -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85"
+                                alt="Computer keyboard"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Keyboards & Mice</h3>
+                                <p>Better control and comfort</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- AUDIO -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"
+                                alt="Wireless headphones"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Audio</h3>
+                                <p>Sound your way</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- CONTENT CREATION -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=85"
+                                alt="Content creation equipment"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Content Creation</h3>
+                                <p>Tools for creators</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- CAMERAS -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85"
+                                alt="Digital camera"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Cameras</h3>
+                                <p>Capture every detail</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- LIGHTING -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85"
+                                alt="Modern lighting equipment"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Lighting</h3>
+                                <p>Light up your setup</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- POWER -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=85"
+                                alt="Portable power bank"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Power & Charging</h3>
+                                <p>Stay powered up</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- GAMING -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85"
+                                alt="Gaming setup"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Gaming</h3>
+                                <p>Play your way</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- STORAGE -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=700&q=85"
+                                alt="Computer storage device"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Storage</h3>
+                                <p>Room for your files</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- NETWORKING -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85"
+                                alt="Networking equipment"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Networking</h3>
+                                <p>Stay connected</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- OFFICE EQUIPMENT -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85"
+                                alt="Office technology setup"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Office Equipment</h3>
+                                <p>Tools for getting work done</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- ACCESSORIES -->
+                    <a href="PAGES/public/shop.html" class="category-card reveal">
+
+                        <div class="category-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=85"
+                                alt="Technology accessories"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="category-info">
+
+                            <div>
+                                <h3>Accessories</h3>
+                                <p>The little extras</p>
+                            </div>
+
+                            <span class="category-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             6. FEATURED PRODUCTS
+        ========================================= -->
+
+        <section class="section products-section" id="shop">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div>
+
+                        <p class="eyebrow">A FEW GOOD PICKS</p>
+
+                        <h2>Featured products</h2>
+
+                        <p class="section-description">
+                            Take a look at some of the devices worth checking out.
+                        </p>
+
+                    </div>
+
+
+                    <a href="PAGES/public/shop.html" class="text-link">
+                        Browse products <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+
+                <div class="product-grid" id="homeFeaturedProducts">
+
+                    <p>Loading products...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             7. REPAIR CENTRE
+        ========================================= -->
+
+        <section class="section repair-section" id="repair">
+
+            <div class="container repair-container">
+
+                <div class="repair-image reveal">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1100&q=85"
+                        alt="Technician working on electronic equipment"
+                        loading="lazy"
+                    >
+
+                    <span class="repair-image-label">TECHORA DEVICE CARE</span>
+
+                </div>
+
+
+                <div class="repair-content reveal">
+
+                    <p class="eyebrow">MORE THAN A STORE</p>
+
+                    <h2>Your device deserves a second chance.</h2>
+
+                    <p>
+                        Cracked screen? Battery problems? A laptop that refuses
+                        to cooperate? Our repair centre is here to help you get
+                        your devices back in shape.
+                    </p>
+
+
+                    <ul class="repair-list">
+
+                        <li><span>✓</span> Device diagnostics</li>
+                        <li><span>✓</span> Professional repair services</li>
+                        <li><span>✓</span> Pickup and delivery options</li>
+                        <li><span>✓</span> Repair progress updates</li>
+
+                    </ul>
+
+
+                    <a href="PAGES/public/repair.html" class="button button-primary">
+                        Explore repair services <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             8. BENEFITS
+        ========================================= -->
+
+        <section class="section benefits-section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading centered-heading reveal">
+
+                    <p class="eyebrow">THE TECHORA DIFFERENCE</p>
+
+                    <h2>Good products. Better support.</h2>
+
+                    <p class="section-description">
+                        We believe buying technology should feel straightforward,
+                        and getting help should be just as easy.
+                    </p>
+
+                </div>
+
+
+
+                <div class="benefits-grid">
+
+
+                    <article class="benefit-card reveal">
+
+                        <div class="benefit-icon">01</div>
+
+                        <h3>Quality you can trust</h3>
+
+                        <p>
+                            Carefully selected devices and accessories for
+                            work, entertainment and everyday life.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="benefit-card reveal">
+
+                        <div class="benefit-icon">02</div>
+
+                        <h3>Support that helps</h3>
+
+                        <p>
+                            Get assistance with product questions, device
+                            issues and after-sales support.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="benefit-card reveal">
+
+                        <div class="benefit-icon">03</div>
+
+                        <h3>Convenience built in</h3>
+
+                        <p>
+                            Shop for your next device or explore repair
+                            options without unnecessary stress.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="about-homepage-link">
+
+                    <a href="PAGES/public/about.html" class="text-link">
+                        Learn more about TECHORA <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             9. CALL TO ACTION
+        ========================================= -->
+
+        <section class="cta-section" id="contact">
+
+            <div class="container cta-container reveal">
+
+                <div>
+
+                    <p class="eyebrow">LET'S GET YOU CONNECTED</p>
+
+                    <h2>Ready for better tech?</h2>
+
+                    <p>
+                        Find your next device or let us help with the one you already own.
+                    </p>
+
+                </div>
+
+
+                <a href="PAGES/public/support.html" class="button button-dark">
+                    Contact Support <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ========================================
+         10. FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+
+                <!-- BRAND -->
+                <div class="footer-brand-column">
+
+                    <a href="index.html" class="brand-logo footer-brand" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+
+                        </span>
+
+                        <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+                    </a>
+
+
+                    <p>
+                        Technology. Simplified. Your destination for
+                        quality devices and dependable device care.
+                    </p>
+
+                </div>
+
+
+
+                <!-- EXPLORE -->
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="PAGES/public/shop.html">Shop Products</a>
+
+                    <a href="PAGES/public/compare.html">Compare Products</a>
+
+                    <a href="PAGES/public/about.html">About Us</a>
+
+                </div>
+
+
+
+                <!-- CUSTOMER CARE -->
+                <div class="footer-column">
+
+                    <h3>Customer Care</h3>
+
+                    <a href="PAGES/public/orders.html">My Orders</a>
+
+                    <a href="PAGES/public/repair.html">Repair Centre</a>
+
+                    <a href="PAGES/public/repair-tracking.html">Track a Repair</a>
+
+                    <a href="PAGES/customer/repairs.html">My Repairs</a>
+
+                    <a href="PAGES/public/support.html">Contact Support</a>
+
+                </div>
+
+
+
+                <!-- ACCOUNT -->
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="PAGES/customer/login.html">Sign In</a>
+
+                    <a href="PAGES/customer/register.html">Create Account</a>
+
+                    <a href="PAGES/customer/dashboard.html">My Dashboard</a>
+
+                    <a href="PAGES/public/cart.html">Shopping Cart</a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> TECHORA.
+                    All rights reserved.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

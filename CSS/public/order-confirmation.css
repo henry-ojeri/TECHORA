@@ -1,0 +1,584 @@
+
+/* ========================================
+   TECHORA - ORDER CONFIRMATION CSS
+======================================== */
+
+
+/* ========================================
+   1. PAGE LAYOUT
+======================================== */
+
+.confirmation-page {
+    min-height: 70vh;
+    padding: 72px 0 90px;
+}
+
+.confirmation-container {
+    max-width: 1120px;
+}
+
+
+/* ========================================
+   2. SUCCESS SECTION
+======================================== */
+
+.confirmation-success {
+    max-width: 680px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.confirmation-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: #191D23;
+    background: #C6F36A;
+    border-radius: 50%;
+}
+
+.confirmation-icon svg {
+    width: 43px;
+    height: 43px;
+}
+
+.confirmation-eyebrow,
+.card-eyebrow {
+    color: var(--color-muted, #858C96);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.confirmation-success h1 {
+    margin: 12px 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-text, #191D23);
+}
+
+.confirmation-intro {
+    max-width: 520px;
+    margin: 0 auto;
+    color: var(--color-muted, #858C96);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   3. ORDER REFERENCE
+======================================== */
+
+.order-reference-card {
+    max-width: 390px;
+    margin: 30px auto 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E3E5DF);
+    border-radius: 8px;
+}
+
+.order-reference-card > span {
+    color: var(--color-muted, #858C96);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.order-reference-card strong {
+    color: var(--color-text, #191D23);
+    font-family: "Manrope", sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+}
+
+.copy-reference-button {
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: var(--color-text, #191D23);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.copy-reference-button:hover {
+    color: #7A9F24;
+}
+
+
+/* ========================================
+   4. CONFIRMATION CONTENT
+======================================== */
+
+.confirmation-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 25px;
+}
+
+.confirmation-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.confirmation-card {
+    padding: 27px;
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E3E5DF);
+    border-radius: 8px;
+}
+
+.confirmation-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.confirmation-card-heading .card-eyebrow,
+.summary-card .card-eyebrow {
+    margin-bottom: 8px;
+}
+
+.confirmation-card h2 {
+    margin: 0;
+    color: var(--color-text, #191D23);
+    font-family: "Manrope", sans-serif;
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   5. ORDER STATUS
+======================================== */
+
+.order-status {
+    padding: 8px 12px;
+    color: #52751A;
+    background: rgba(198, 243, 106, 0.2);
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   6. ORDER ITEMS
+======================================== */
+
+.confirmation-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.confirmation-item {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 17px;
+    padding: 17px 0;
+    border-top: 1px solid var(--color-border, #E3E5DF);
+}
+
+.confirmation-item:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.confirmation-item:last-child {
+    padding-bottom: 0;
+}
+
+.confirmation-item-image {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-background, #F5F5F0);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.confirmation-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.confirmation-item-details h3 {
+    margin: 0 0 6px;
+    color: var(--color-text, #191D23);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.confirmation-item-details p {
+    margin: 0 0 5px;
+    color: var(--color-muted, #858C96);
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.confirmation-item-details span {
+    color: var(--color-muted, #858C96);
+    font-size: 0.75rem;
+}
+
+.confirmation-item-price {
+    color: var(--color-text, #191D23);
+    font-size: 0.88rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   7. INFORMATION DETAILS
+======================================== */
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 20px;
+}
+
+.information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.information-item span {
+    color: var(--color-muted, #858C96);
+    font-size: 0.76rem;
+}
+
+.information-item strong {
+    color: var(--color-text, #191D23);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.payment-status {
+    color: #A56B12 !important;
+}
+
+
+/* ========================================
+   8. PAYMENT DISCLAIMER
+======================================== */
+
+.payment-disclaimer {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 13px;
+    color: var(--color-muted, #858C96);
+    background: var(--color-background, #F5F5F0);
+    border-radius: 5px;
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   9. ORDER SUMMARY
+======================================== */
+
+.confirmation-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.summary-card h2 {
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    color: var(--color-muted, #858C96);
+    font-size: 0.84rem;
+}
+
+.summary-row strong {
+    color: var(--color-text, #191D23);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.summary-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: var(--color-border, #E3E5DF);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: var(--color-text, #191D23);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.summary-total strong {
+    font-family: "Manrope", sans-serif;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.summary-note {
+    margin: 22px 0 0;
+    color: var(--color-muted, #858C96);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   10. PAGE ACTIONS
+======================================== */
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 35px;
+}
+
+.confirmation-actions .button {
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 24px;
+    color: var(--color-text, #191D23);
+    background: transparent;
+    border: 1px solid var(--color-border, #E3E5DF);
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.button-secondary:hover {
+    background: var(--color-background, #F5F5F0);
+    border-color: var(--color-muted, #858C96);
+}
+
+
+/* ========================================
+   11. ORDER NOT FOUND
+======================================== */
+
+.order-not-found {
+    max-width: 540px;
+    margin: 50px auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E3E5DF);
+    border-radius: 8px;
+}
+
+.not-found-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    color: var(--color-muted, #858C96);
+}
+
+.not-found-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.order-not-found h1 {
+    margin-bottom: 12px;
+    color: var(--color-text, #191D23);
+    font-family: "Manrope", sans-serif;
+    font-size: 1.5rem;
+}
+
+.order-not-found p {
+    margin-bottom: 25px;
+    color: var(--color-muted, #858C96);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+.site-footer {
+    margin-top: 0;
+}
+
+.footer-container {
+    padding-top: 45px;
+}
+
+.footer-brand {
+    max-width: 350px;
+    padding-bottom: 35px;
+}
+
+.footer-brand > p {
+    margin-top: 15px;
+    color: var(--color-muted, #858C96);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border, #E3E5DF);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: var(--color-muted, #858C96);
+    font-size: 0.76rem;
+}
+
+
+/* ========================================
+   13. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .confirmation-content {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation-summary {
+        position: static;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .confirmation-page {
+        padding: 48px 0 65px;
+    }
+
+    .confirmation-success {
+        margin-bottom: 38px;
+    }
+
+    .confirmation-card {
+        padding: 20px;
+    }
+
+    .confirmation-card-heading {
+        align-items: flex-start;
+    }
+
+    .confirmation-item {
+        grid-template-columns: 62px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .confirmation-item-image {
+        width: 62px;
+        height: 62px;
+    }
+
+    .confirmation-item-price {
+        grid-column: 2;
+        margin-top: -5px;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .confirmation-actions .button {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+
+@media print {
+
+    .announcement-bar,
+    .site-header,
+    .site-footer,
+    .confirmation-actions,
+    .copy-reference-button {
+        display: none !important;
+    }
+
+    .confirmation-page {
+        padding: 20px 0;
+    }
+
+    .confirmation-content {
+        grid-template-columns: 1fr 280px;
+    }
+
+    .confirmation-summary {
+        position: static;
+    }
+
+    body {
+        background: #FFFFFF !important;
+        color: #191D23 !important;
+    }
+
+    .confirmation-card,
+    .order-reference-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+}

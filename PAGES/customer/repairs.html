@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="View and manage your TECHORA device repair bookings."
+    >
+
+    <meta name="theme-color" content="#F5F5F0">
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/customer/repairs.css">
+
+    <title>My Repair Bookings | TECHORA</title>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        })();
+    </script>
+</head>
+
+<body class="customer-repairs-page">
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="dashboard.html">Dashboard</a>
+
+                <a href="../public/orders.html">My Orders</a>
+
+                <a href="repairs.html" class="active" aria-current="page">
+                    My Repairs
+                </a>
+
+                <a href="../public/repair-tracking.html">Track Repair</a>
+
+                <a href="../public/repair.html">Repair Centre</a>
+
+                <a href="../public/shop.html">Shop</a>
+
+                <a href="../public/support.html">Support</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle colour theme"
+                >
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path
+                            d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+
+
+                <a
+                    href="../public/cart.html"
+                    class="icon-button cart-button"
+                    aria-label="Shopping cart"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M3 4H5L7.2 15.2C7.4 16.2 8.3 17 9.4 17H18.2C19.2 17 20.1 16.3 20.4 15.3L22 8H6"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <circle cx="10" cy="21" r="1" fill="currentColor"/>
+                        <circle cx="18" cy="21" r="1" fill="currentColor"/>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+        <!-- ========================================
+             PAGE INTRODUCTION
+        ========================================= -->
+
+        <section class="repairs-hero">
+
+            <div class="container">
+
+                <div class="repairs-breadcrumb">
+                    <a href="dashboard.html">Dashboard</a>
+                    <span>/</span>
+                    <span>My Repairs</span>
+                </div>
+
+
+                <div class="repairs-hero-content">
+
+                    <div>
+
+                        <span class="section-eyebrow">CUSTOMER ACCOUNT</span>
+
+                        <h1>My Repair Bookings</h1>
+
+                        <p>
+                            Keep track of the devices you've submitted for repair
+                            and check the latest status of each booking.
+                        </p>
+
+                    </div>
+
+
+                    <a href="../public/repair.html" class="button button-primary">
+                        Book a Repair
+                        <span aria-hidden="true">+</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             REPAIR SUMMARY
+        ========================================= -->
+
+        <section class="repair-summary-section">
+
+            <div class="container">
+
+                <div class="repair-summary-grid">
+
+                    <article class="repair-summary-card">
+
+                        <span class="summary-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                    d="M5 4H19V20H5V4Z"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M9 8H15M9 12H15M9 16H13"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <div>
+                            <span class="summary-label">Total Bookings</span>
+                            <strong id="totalRepairs">0</strong>
+                        </div>
+
+                    </article>
+
+
+                    <article class="repair-summary-card">
+
+                        <span class="summary-icon summary-icon-active">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                <path
+                                    d="M12 7V12L15 14"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <div>
+                            <span class="summary-label">In Progress</span>
+                            <strong id="activeRepairs">0</strong>
+                        </div>
+
+                    </article>
+
+
+                    <article class="repair-summary-card">
+
+                        <span class="summary-icon summary-icon-complete">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                <path
+                                    d="M8 12.5L10.5 15L16 9"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <div>
+                            <span class="summary-label">Completed</span>
+                            <strong id="completedRepairs">0</strong>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             REPAIR BOOKINGS
+        ========================================= -->
+
+        <section class="my-repairs-section">
+
+            <div class="container">
+
+                <div class="repairs-section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">YOUR SERVICE HISTORY</span>
+                        <h2>Repair history</h2>
+                        <p>All your device repair requests in one place.</p>
+                    </div>
+
+
+                    <div class="repair-filter-wrapper">
+
+                        <label for="repairFilter">Filter bookings</label>
+
+                        <select id="repairFilter">
+                            <option value="all">All bookings</option>
+                            <option value="active">In progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="repairs-list" id="repairsList">
+
+                    <!-- Repair bookings are rendered by JavaScript -->
+
+                </div>
+
+
+                <div class="repairs-empty-state" id="repairsEmptyState" hidden>
+
+                    <div class="empty-state-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path
+                                d="M5 4H19V20H5V4Z"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                d="M9 8H15M9 12H15M9 16H13"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+
+                    <h3 id="emptyStateTitle">No repair bookings yet</h3>
+
+                    <p id="emptyStateMessage">
+                        You haven't submitted a repair request. When you do,
+                        your bookings will appear here.
+                    </p>
+
+                    <a href="../public/repair.html" class="button button-primary">
+                        Book Your First Repair
+                    </a>
+
+                </div>
+
+
+                <div class="repairs-no-filter-results" id="noFilterResults" hidden>
+
+                    <h3>No bookings found</h3>
+
+                    <p>
+                        There are no repair bookings matching this filter.
+                    </p>
+
+                    <button class="button button-secondary" id="clearRepairFilter" type="button">
+                        Show All Bookings
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             SUPPORT BANNER
+        ========================================= -->
+
+        <section class="repair-help-section">
+
+            <div class="container">
+
+                <div class="repair-help-card">
+
+                    <div>
+
+                        <span class="section-eyebrow">NEED A HAND?</span>
+
+                        <h2>Have a question about a repair?</h2>
+
+                        <p>
+                            Visit our Support Centre if you need help with
+                            a booking or have a question about our repair service.
+                        </p>
+
+                    </div>
+
+                    <a href="../public/support.html" class="button button-primary">
+                        Contact Support
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-bottom">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <p>
+                © <span id="currentYear"></span> TECHORA. All rights reserved.
+            </p>
+
+
+            <a href="../public/support.html">Help & Support</a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="../../JS/customer/repairs.js" defer></script>
+
+</body>
+</html>

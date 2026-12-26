@@ -1,0 +1,603 @@
+
+/* ========================================
+   TECHORA - PRODUCT COMPARISON
+======================================== */
+
+
+/* ========================================
+   1. PAGE VARIABLES
+======================================== */
+
+:root {
+    --compare-border: #E3E5DF;
+    --compare-muted: #777F89;
+    --compare-surface: #FFFFFF;
+    --compare-soft: #F5F5F0;
+    --compare-accent: #C6F36A;
+}
+
+
+[data-theme="dark"] {
+    --compare-border: #343A42;
+    --compare-muted: #A0A7B1;
+    --compare-surface: #242A32;
+    --compare-soft: #191D23;
+}
+
+
+/* ========================================
+   2. GENERAL PAGE
+======================================== */
+
+.compare-page {
+    min-height: 70vh;
+}
+
+
+.compare-page .container {
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+
+.compare-page h1,
+.compare-page h2,
+.compare-page h3 {
+    font-family: "Manrope", sans-serif;
+}
+
+
+.compare-page p {
+    color: var(--compare-muted);
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   3. BREADCRUMB
+======================================== */
+
+.compare-intro {
+    padding: 30px 0 55px;
+    background: var(--compare-soft);
+}
+
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+    font-size: 13px;
+    color: var(--compare-muted);
+}
+
+
+.breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+
+.breadcrumb a:hover {
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   4. PAGE HEADING
+======================================== */
+
+.compare-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--compare-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+
+.compare-heading h1 {
+    margin: 0 0 12px;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+
+.compare-heading p {
+    max-width: 590px;
+    margin: 0;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   5. SELECTION SECTION
+======================================== */
+
+.compare-selection {
+    padding: 65px 0;
+}
+
+
+.compare-section-heading,
+.comparison-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+
+.compare-section-heading h2,
+.comparison-results-heading h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+}
+
+
+.compare-section-heading p,
+.comparison-results-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+.clear-comparison-button {
+    padding: 10px 15px;
+    border: 1px solid var(--compare-border);
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+.clear-comparison-button:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   6. PRODUCT SELECTORS
+======================================== */
+
+.compare-selectors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+.compare-slot {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--compare-border);
+    border-radius: 12px;
+    background: var(--compare-surface);
+}
+
+
+.compare-slot-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: var(--compare-soft);
+    color: var(--compare-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.compare-slot label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.compare-slot select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--compare-border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--compare-soft);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+.compare-slot select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(198, 243, 106, 0.15);
+}
+
+
+.compare-slot-hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   7. COMPARISON RESULTS
+======================================== */
+
+.comparison-results {
+    padding: 65px 0;
+    background: var(--compare-soft);
+}
+
+
+.comparison-results-heading {
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   8. EMPTY STATE
+======================================== */
+
+.comparison-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 35px 20px;
+    border: 1px dashed var(--compare-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+.comparison-empty[hidden] {
+    display: none;
+}
+
+
+.comparison-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: var(--compare-surface);
+    color: var(--color-primary);
+    font-size: 30px;
+}
+
+
+.comparison-empty h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+
+.comparison-empty p {
+    max-width: 390px;
+    margin: 0 0 22px;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   9. COMPARISON TABLE
+======================================== */
+
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--compare-border);
+    border-radius: 12px;
+    background: var(--compare-surface);
+    scrollbar-width: thin;
+}
+
+
+.comparison-table-wrapper[hidden] {
+    display: none;
+}
+
+
+.comparison-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+
+.comparison-table th,
+.comparison-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--compare-border);
+    vertical-align: top;
+}
+
+
+.comparison-table thead th {
+    width: 25%;
+    background: var(--compare-surface);
+}
+
+
+.comparison-table thead th:first-child {
+    width: 150px;
+    background: var(--compare-soft);
+}
+
+
+.comparison-table tbody th {
+    background: var(--compare-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.comparison-table td {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   10. PRODUCT HEADER
+======================================== */
+
+.comparison-product {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+
+.comparison-product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 170px;
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--compare-soft);
+}
+
+
+.comparison-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.comparison-product-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+
+.comparison-product-category {
+    margin: 0;
+    color: var(--compare-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+
+.comparison-product-price {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.comparison-product-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #191D23;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+
+.comparison-product-link:hover {
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   11. COMPARISON VALUES
+======================================== */
+
+.comparison-value {
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+
+.comparison-value.is-unavailable {
+    color: var(--compare-muted);
+    font-style: italic;
+}
+
+
+.comparison-highlight {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   12. COMPARISON NOTE
+======================================== */
+
+.compare-note {
+    padding: 25px 0;
+}
+
+
+.compare-note p {
+    margin: 0;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   13. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .compare-selectors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .compare-intro {
+        padding: 25px 0 40px;
+    }
+
+
+    .compare-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .compare-heading h1 {
+        letter-spacing: -1px;
+    }
+
+
+    .compare-selection,
+    .comparison-results {
+        padding: 45px 0;
+    }
+
+
+    .comparison-product-image {
+        height: 140px;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .compare-page .container {
+        width: min(100% - 30px, 1200px);
+    }
+
+
+    .compare-selectors {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+
+    .compare-slot {
+        padding: 18px;
+    }
+
+
+    .compare-section-heading,
+    .comparison-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .compare-section-heading h2,
+    .comparison-results-heading h2 {
+        font-size: 22px;
+    }
+
+
+    .clear-comparison-button {
+        width: 100%;
+    }
+
+
+    .comparison-product-image {
+        height: 120px;
+    }
+
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 14px;
+    }
+
+
+    .breadcrumb {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .compare-page *,
+    .compare-page *::before,
+    .compare-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}

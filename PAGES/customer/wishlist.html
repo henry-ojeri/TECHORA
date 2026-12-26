@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="View and manage your saved TECHORA products.">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>My Wishlist | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/customer/wishlist.css">
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <script src="../../JS/data/products.js" defer></script>
+    <script src="../../JS/customer/wishlist.js" defer></script>
+</head>
+
+<body class="customer-wishlist-page">
+
+    <!-- HEADER -->
+
+    <header class="wishlist-header">
+
+        <div class="wishlist-header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+            <nav class="wishlist-header-nav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+                <a href="../public/shop.html">Shop</a>
+                <a href="../public/compare.html">Compare Products</a>
+                <a href="../public/repair.html">Repair Centre</a>
+                <a href="../public/orders.html">My Orders</a>
+                <a href="../public/repair-tracking.html">Track a Repair</a>
+                <a href="../public/support.html">Support</a>
+                <a href="dashboard.html">My Dashboard</a>
+
+            </nav>
+
+            <div class="wishlist-header-actions">
+
+                <a href="../public/cart.html" class="wishlist-cart-link" aria-label="Shopping cart">
+
+                    <span aria-hidden="true">🛒</span>
+                    <span id="wishlistCartCount">0</span>
+
+                </a>
+
+                <button
+                    class="wishlist-theme-toggle"
+                    id="wishlistThemeToggle"
+                    type="button"
+                    aria-label="Switch colour theme"
+                >
+
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+
+    <main class="wishlist-main">
+
+        <div class="wishlist-breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>/</span>
+            <a href="dashboard.html">My Dashboard</a>
+            <span>/</span>
+            <span>Wishlist</span>
+        </div>
+
+        <!-- PAGE INTRO -->
+
+        <section class="wishlist-intro">
+
+            <div>
+
+                <p class="wishlist-eyebrow">YOUR SAVED PRODUCTS</p>
+
+                <h1>My Wishlist<span>.</span></h1>
+
+                <p>
+                    Keep the products you love in one place and find them whenever you're ready.
+                </p>
+
+            </div>
+
+            <a href="../public/shop.html" class="wishlist-continue-shopping">
+                Continue shopping
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </section>
+
+        <!-- WISHLIST SUMMARY -->
+
+        <section class="wishlist-summary">
+
+            <div class="wishlist-summary-icon" aria-hidden="true">♡</div>
+
+            <div>
+
+                <p class="wishlist-summary-label">SAVED PRODUCTS</p>
+
+                <h2><span id="wishlistTotalCount">0</span> items saved</h2>
+
+            </div>
+
+        </section>
+
+        <!-- WISHLIST PRODUCTS -->
+
+        <section class="wishlist-products-section">
+
+            <div class="wishlist-products-heading">
+
+                <div>
+                    <h2>Saved items</h2>
+                    <p>Products you've added to your wishlist.</p>
+                </div>
+
+                <button
+                    class="wishlist-clear-button"
+                    id="clearWishlistButton"
+                    type="button"
+                    hidden
+                >
+                    Clear wishlist
+                </button>
+
+            </div>
+
+            <div class="wishlist-product-grid" id="wishlistProductGrid">
+
+                <div class="wishlist-loading">
+                    Loading your saved products...
+                </div>
+
+            </div>
+
+            <!-- EMPTY STATE -->
+
+            <div class="wishlist-empty-state" id="wishlistEmptyState" hidden>
+
+                <div class="wishlist-empty-icon" aria-hidden="true">♡</div>
+
+                <h2>Your wishlist is empty</h2>
+
+                <p>
+                    Save products you like while browsing the store. They'll appear here.
+                </p>
+
+                <a href="../public/shop.html" class="wishlist-empty-button">
+                    Explore products
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <!-- UNAVAILABLE PRODUCTS -->
+
+            <div class="wishlist-unavailable-state" id="wishlistUnavailableState" hidden>
+
+                <p>
+                    Some saved products are no longer available in the current product catalogue.
+                </p>
+
+                <button id="removeUnavailableButton" type="button">
+                    Remove unavailable items
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="wishlist-footer">
+
+            <div class="wishlist-footer-links">
+
+                <a href="../../index.html">Home</a>
+                <a href="../public/shop.html">Shop</a>
+                <a href="../public/compare.html">Compare Products</a>
+                <a href="../public/about.html">About Us</a>
+                <a href="../public/orders.html">My Orders</a>
+                <a href="../public/repair.html">Repair Centre</a>
+                <a href="../public/repair-tracking.html">Track a Repair</a>
+                <a href="repairs.html">My Repair Bookings</a>
+                <a href="../public/support.html">Contact Support</a>
+                <a href="login.html">Sign In</a>
+                <a href="register.html">Create Account</a>
+                <a href="dashboard.html">My Dashboard</a>
+                <a href="../public/cart.html">Shopping Cart</a>
+
+            </div>
+
+            <p>
+                © <span id="wishlistCurrentYear"></span> TECHORA.
+                Technology. Simplified.
+            </p>
+
+            <a href="dashboard.html">Back to dashboard</a>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

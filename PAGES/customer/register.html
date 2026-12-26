@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create your TECHORA customer account to manage purchases, repairs and saved products.">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>Create Account | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("techora-theme");
+            const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || preferredTheme
+            );
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/customer/auth.css">
+
+    <script src="../../JS/customer/auth.js" defer></script>
+</head>
+
+<body data-auth-page="register">
+
+    <!-- HEADER -->
+    <header class="auth-header">
+
+        <div class="auth-header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+            </a>
+
+            <div class="auth-header-actions">
+
+                <a href="../../index.html" class="auth-home-link">
+                    Back to home
+                </a>
+
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch theme"
+                    title="Switch theme"
+                >
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"/>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 1 0 20.5 14.5Z"/>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- AUTHENTICATION MAIN -->
+    <main class="auth-main auth-register-main">
+
+        <div class="auth-container">
+
+            <!-- BRAND SIDE -->
+            <section class="auth-intro">
+
+                <div class="auth-intro-content">
+
+                    <span class="auth-eyebrow">
+                        JOIN TECHORA
+                    </span>
+
+                    <h1>
+                        Your tech.
+                        <span>Your account.</span>
+                    </h1>
+
+                    <p>
+                        Create your TECHORA account and have a convenient
+                        place to manage your shopping and device care.
+                    </p>
+
+                    <div class="auth-benefits">
+
+                        <div class="auth-benefit">
+                            <span class="auth-benefit-icon">01</span>
+                            <div>
+                                <h3>Shopping made easier</h3>
+                                <p>Keep your orders and purchases together.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span class="auth-benefit-icon">02</span>
+                            <div>
+                                <h3>Repair management</h3>
+                                <p>Keep track of your device repair bookings.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span class="auth-benefit-icon">03</span>
+                            <div>
+                                <h3>A more personal experience</h3>
+                                <p>Keep your saved products in one place.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="auth-intro-footer">
+                    TECHNOLOGY. SIMPLIFIED.
+                </div>
+
+            </section>
+
+
+            <!-- REGISTER FORM -->
+            <section class="auth-form-section">
+
+                <div class="auth-form-wrapper">
+
+                    <div class="auth-form-heading">
+
+                        <span class="auth-mobile-brand">
+                            TECHORA.
+                        </span>
+
+                        <span class="auth-form-label">
+                            CUSTOMER ACCOUNT
+                        </span>
+
+                        <h2>Create account</h2>
+
+                        <p>
+                            Fill in your details to get started.
+                        </p>
+
+                    </div>
+
+
+                    <form id="registerForm" class="auth-form" novalidate>
+
+                        <div class="form-group">
+
+                            <label for="registerName">
+                                Full name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                name="name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerEmail">
+                                Email address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerPhone">
+                                Phone number
+                                <span class="optional-label">Optional</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="registerPhone"
+                                name="phone"
+                                placeholder="e.g. 08012345678"
+                                autocomplete="tel"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerPassword">
+                                Password
+                            </label>
+
+                            <div class="password-field">
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    name="password"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    class="password-toggle"
+                                    type="button"
+                                    data-password-toggle="registerPassword"
+                                    aria-label="Show password"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <small class="field-hint">
+                                Use at least 8 characters.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm password
+                            </label>
+
+                            <div class="password-field">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Enter your password again"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    class="password-toggle"
+                                    type="button"
+                                    data-password-toggle="confirmPassword"
+                                    aria-label="Show password"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <label class="terms-option">
+
+                            <input type="checkbox" id="acceptTerms" required>
+
+                            <span>
+                                I agree to the demo account terms and understand
+                                that this portfolio version stores account
+                                information in my browser.
+                            </span>
+
+                        </label>
+
+
+                        <div
+                            class="auth-message"
+                            id="registerMessage"
+                            role="alert"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <button
+                            type="submit"
+                            class="auth-submit-button"
+                            id="registerSubmit"
+                        >
+                            Create Account
+                        </button>
+
+                    </form>
+
+
+                    <div class="auth-switch">
+
+                        <p>
+                            Already have an account?
+                            <a href="login.html">Sign in</a>
+                        </p>
+
+                    </div>
+
+
+                    <div class="auth-demo-note">
+                        <strong>Portfolio demo:</strong>
+                        This is not a real secure account registration service.
+                        Do not enter sensitive personal information.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+
+        <p>
+            &copy; <span id="currentYear"></span> TECHORA.
+            Technology. Simplified.
+        </p>
+
+        <nav aria-label="Additional navigation">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <a href="../public/shop.html">
+                Shop
+            </a>
+
+            <a href="../public/repair.html">
+                Repair Centre
+            </a>
+
+            <a href="../public/support.html">
+                Support
+            </a>
+
+        </nav>
+
+    </footer>
+
+</body>
+</html>

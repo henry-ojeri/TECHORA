@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Learn about TECHORA, our approach to technology retail, device repairs and dependable customer care."
+    >
+
+    <meta name="theme-color" content="#F5F5F0">
+
+    <title>About Us | TECHORA</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- SHARED STYLES -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/home.css">
+
+    <!-- ABOUT PAGE STYLES -->
+    <link rel="stylesheet" href="../../CSS/public/about.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. ANNOUNCEMENT BAR
+    ========================================= -->
+
+    <div class="announcement-bar">
+        <p>
+            Technology. Simplified.
+            <span>Discover products and reliable device care.</span>
+        </p>
+    </div>
+
+
+    <!-- ========================================
+         2. HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+            </a>
+
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="../../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="compare.html">Compare</a>
+                <a href="repair.html">Repair Centre</a>
+                <a href="about.html" class="active" aria-current="page">About Us</a>
+                <a href="orders.html">My Orders</a>
+                <a href="repair-tracking.html">Track a Repair</a>
+                <a href="support.html">Support</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <a href="shop.html#productSearch" class="icon-button" aria-label="Search products">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+                </a>
+
+
+                <a href="../customer/dashboard.html" class="icon-button" aria-label="My account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21a8 8 0 0 1 16 0"></path>
+                    </svg>
+                </a>
+
+
+                <a href="cart.html" class="icon-button cart-button" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+                        <circle cx="10" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+
+                <button
+                    class="theme-toggle icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle colour theme"
+                >
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.42 1.42"></path>
+                        <path d="m17.65 17.65 1.42 1.42"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m4.93 19.07 1.42-1.42"></path>
+                        <path d="m17.65 6.35 1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>
+                    </svg>
+                </button>
+
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         3. BREADCRUMB
+    ========================================= -->
+
+    <section class="about-breadcrumb">
+
+        <div class="container">
+
+            <a href="../../index.html">Home</a>
+            <span>/</span>
+            <span>About Us</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         4. ABOUT HERO
+    ========================================= -->
+
+    <main>
+
+        <section class="about-hero">
+
+            <div class="container about-hero-grid">
+
+                <div class="about-hero-content">
+
+                    <p class="eyebrow">GET TO KNOW TECHORA</p>
+
+                    <h1>
+                        Good technology should make life
+                        <span>easier.</span>
+                    </h1>
+
+                    <p class="about-hero-description">
+                        We believe finding the right technology and keeping
+                        your devices in good condition should be a simpler,
+                        more dependable experience.
+                    </p>
+
+                    <div class="about-hero-actions">
+
+                        <a href="shop.html" class="button button-primary">
+                            Explore Products
+                        </a>
+
+                        <a href="repair.html" class="about-text-link">
+                            Explore Device Care
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="about-hero-note">
+                        <span class="about-note-indicator"></span>
+                        Technology. Simplified.
+                    </div>
+
+                </div>
+
+
+                <div class="about-hero-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=85"
+                        alt="Modern technology devices arranged in a workspace"
+                    >
+
+                    <div class="about-image-caption">
+                        <span class="about-caption-mark">T.</span>
+
+                        <div>
+                            <strong>Technology, made simpler.</strong>
+                            <span>Retail. Repairs. Customer care.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             5. OUR STORY
+        ========================================= -->
+
+        <section class="about-story section-padding">
+
+            <div class="container about-story-grid">
+
+                <div class="about-story-heading">
+
+                    <p class="eyebrow">OUR STORY</p>
+
+                    <h2>
+                        More than products.
+                        <span>A better technology experience.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="about-story-content">
+
+                    <p class="about-story-lead">
+                        TECHORA was built around a straightforward idea:
+                        technology should be easier to find, understand,
+                        use and maintain.
+                    </p>
+
+                    <p>
+                        Buying a device is only part of the experience.
+                        Customers also need useful information before making
+                        a purchase, dependable support when something goes
+                        wrong and access to people who can help keep their
+                        devices working.
+                    </p>
+
+                    <p>
+                        That is why TECHORA brings technology retail,
+                        device care and customer support together in one
+                        connected experience.
+                    </p>
+
+                    <p>
+                        From exploring products to arranging a repair,
+                        our goal is to make the process straightforward
+                        and convenient.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             6. WHAT WE DO
+        ========================================= -->
+
+        <section class="about-services section-padding">
+
+            <div class="container">
+
+                <div class="section-heading about-section-heading">
+
+                    <p class="eyebrow">WHAT WE DO</p>
+
+                    <h2>Three parts of one experience.</h2>
+
+                    <p>
+                        The products you need, the care your devices deserve
+                        and support when you need a hand.
+                    </p>
+
+                </div>
+
+
+                <div class="about-services-grid">
+
+                    <article class="about-service-card">
+
+                        <div class="about-service-number">01</div>
+
+                        <div class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <rect x="7" y="9" width="34" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M17 39H31M24 33V39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M13 15H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <h3>Technology Retail</h3>
+
+                        <p>
+                            Explore smartphones, computers, accessories,
+                            audio devices and other technology essentials
+                            in one convenient place.
+                        </p>
+
+                        <a href="shop.html" class="about-card-link">
+                            Explore the store <span aria-hidden="true">→</span>
+                        </a>
+
+                    </article>
+
+
+                    <article class="about-service-card">
+
+                        <div class="about-service-number">02</div>
+
+                        <div class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M29 9a11 11 0 0 0-13 14L8 31a5 5 0 0 0 7 7l8-8a11 11 0 0 0 14-13l-7 7-7-7 6-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="13" cy="33" r="1.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <h3>Device Care & Repairs</h3>
+
+                        <p>
+                            Arrange device repairs, describe technical
+                            problems and follow the progress of your
+                            repair booking.
+                        </p>
+
+                        <a href="repair.html" class="about-card-link">
+                            Visit Repair Centre <span aria-hidden="true">→</span>
+                        </a>
+
+                    </article>
+
+
+                    <article class="about-service-card">
+
+                        <div class="about-service-number">03</div>
+
+                        <div class="about-service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M8 12H40V34H27L18 41V34H8V12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M15 20H33M15 26H29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <h3>Customer Support</h3>
+
+                        <p>
+                            Get help with product enquiries, orders,
+                            deliveries, repairs and other customer
+                            service needs.
+                        </p>
+
+                        <a href="support.html" class="about-card-link">
+                            Get support <span aria-hidden="true">→</span>
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             7. OUR APPROACH
+        ========================================= -->
+
+        <section class="about-approach section-padding">
+
+            <div class="container about-approach-grid">
+
+                <div class="about-approach-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1100&q=85"
+                        alt="Technician carefully working with electronic equipment"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="about-approach-content">
+
+                    <p class="eyebrow">OUR APPROACH</p>
+
+                    <h2>
+                        The experience matters as much as the device.
+                    </h2>
+
+                    <p>
+                        Technology decisions can be complicated.
+                        We want the experience around those decisions
+                        to be clearer and more convenient.
+                    </p>
+
+                    <ul class="about-approach-list">
+
+                        <li>
+                            <span class="about-check">✓</span>
+
+                            <div>
+                                <strong>Clear product information</strong>
+                                <p>
+                                    Useful descriptions and specifications
+                                    to support informed decisions.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <li>
+                            <span class="about-check">✓</span>
+
+                            <div>
+                                <strong>Convenient service options</strong>
+                                <p>
+                                    A straightforward way to explore device
+                                    care and arrange repair requests.
+                                </p>
+                            </div>
+                        </li>
+
+
+                        <li>
+                            <span class="about-check">✓</span>
+
+                            <div>
+                                <strong>Connected customer experience</strong>
+                                <p>
+                                    Access to relevant order, repair and
+                                    support information in one place.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             8. OUR VALUES
+        ========================================= -->
+
+        <section class="about-values section-padding">
+
+            <div class="container">
+
+                <div class="section-heading about-section-heading">
+
+                    <p class="eyebrow">WHAT GUIDES US</p>
+
+                    <h2>The principles behind the experience.</h2>
+
+                    <p>
+                        The standards we want every TECHORA interaction
+                        to reflect.
+                    </p>
+
+                </div>
+
+
+                <div class="about-values-grid">
+
+                    <article class="about-value-card">
+
+                        <span class="about-value-number">01</span>
+
+                        <h3>Reliability</h3>
+
+                        <p>
+                            Building an experience customers can approach
+                            with confidence, from product discovery to
+                            after-sales support.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-value-card">
+
+                        <span class="about-value-number">02</span>
+
+                        <h3>Transparency</h3>
+
+                        <p>
+                            Making product information, service processes
+                            and customer communication easier to understand.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-value-card">
+
+                        <span class="about-value-number">03</span>
+
+                        <h3>Quality</h3>
+
+                        <p>
+                            Giving attention to the products, services
+                            and details that shape the customer experience.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-value-card">
+
+                        <span class="about-value-number">04</span>
+
+                        <h3>Customer Care</h3>
+
+                        <p>
+                            Keeping customer needs at the centre of
+                            product discovery, repairs and support.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             9. CLOSING CTA
+        ========================================= -->
+
+        <section class="about-cta">
+
+            <div class="container about-cta-container">
+
+                <div>
+
+                    <p class="eyebrow">YOUR NEXT TECH EXPERIENCE</p>
+
+                    <h2>Let's make technology simpler.</h2>
+
+                    <p>
+                        Explore the store or find the right support
+                        for your device.
+                    </p>
+
+                </div>
+
+
+                <div class="about-cta-actions">
+
+                    <a href="shop.html" class="button button-primary">
+                        Browse Products
+                    </a>
+
+                    <a href="support.html" class="button button-secondary">
+                        Contact Support
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         10. FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+                        </span>
+
+                        <span class="brand-wordmark">TECHORA<span>.</span></span>
+
+                    </a>
+
+                    <p>
+                        Technology. Simplified. Discover quality
+                        technology products and dependable device care.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Explore</h4>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="compare.html">Compare Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="repair.html">Repair Centre</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Customer Care</h4>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repair Bookings</a>
+                    <a href="support.html">Contact Support</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>My Account</h4>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span> TECHORA.
+                    All rights reserved.
+                </p>
+
+                <p>Technology. Simplified.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ========================================
+         11. JAVASCRIPT
+    ========================================= -->
+
+    <script src="../../JS/public/about.js" defer></script>
+
+</body>
+</html>

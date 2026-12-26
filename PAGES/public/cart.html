@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Review your selected products and manage your TECHORA shopping cart.">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <link rel="icon" type="image/svg+xml" href="../../ASSETS/logo/favicon.svg">
+
+    <title>Shopping Cart | TECHORA</title>
+
+    <!-- APPLY SAVED THEME -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("techora-theme");
+
+            const systemDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || (systemDark ? "dark" : "light")
+            );
+        })();
+    </script>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="../../CSS/components.css">
+    <link rel="stylesheet" href="../../CSS/animations.css">
+    <link rel="stylesheet" href="../../CSS/public/home.css">
+    <link rel="stylesheet" href="../../CSS/public/cart.css">
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>
+            Good tech. Better living.
+            <a href="shop.html">Explore TECHORA today.</a>
+        </p>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <!-- BRAND -->
+            <a href="../../index.html" class="brand-logo" aria-label="TECHORA homepage">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                        <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-wordmark">
+                    TECHORA<span>.</span>
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="../../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="compare.html">Compare Products</a>
+                <a href="repair.html">Repair Centre</a>
+                <a href="about.html">About Us</a>
+                <a href="support.html">Support</a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <!-- THEME TOGGLE -->
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch theme"
+                    title="Switch colour theme"
+                >
+
+                    <span class="sun-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                            <path
+                                d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </span>
+
+                    <span class="moon-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </span>
+
+                </button>
+
+
+                <!-- SEARCH -->
+                <a
+                    href="shop.html"
+                    class="icon-button search-button"
+                    aria-label="Search products"
+                    title="Search products"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle
+                            cx="10.8"
+                            cy="10.8"
+                            r="6.8"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+
+                        <path
+                            d="M16 16L21 21"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </a>
+
+
+                <!-- ACCOUNT -->
+                <a
+                    href="../customer/dashboard.html"
+                    class="icon-button account-button"
+                    aria-label="My account"
+                    title="My account"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path
+                            d="M5 21a7 7 0 0 1 14 0"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </a>
+
+
+                <!-- MY ORDERS -->
+                <a
+                    href="orders.html"
+                    class="icon-button orders-button"
+                    aria-label="My orders"
+                    title="My orders"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m4.5 7.5 7.5 4.3 7.5-4.3M12 12v9" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+
+                </a>
+
+
+                <!-- CART -->
+                <a
+                    href="cart.html"
+                    class="icon-button cart-button"
+                    aria-label="Shopping cart"
+                    title="Shopping cart"
+                >
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M3 4H5L7.2 15.1C7.4 16.1 8.2 16.8 9.2 16.8H17.3C18.3 16.8 19.1 16.1 19.3 15.1L21 8H6"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                        <circle cx="9.5" cy="20" r="1.3" fill="currentColor"/>
+                        <circle cx="17.5" cy="20" r="1.3" fill="currentColor"/>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="cart-page">
+
+        <!-- BREADCRUMB -->
+        <section class="cart-breadcrumb">
+
+            <div class="container">
+
+                <p>
+                    <a href="../../index.html">Home</a>
+                    <span>/</span>
+                    <a href="shop.html">Shop</a>
+                    <span>/</span>
+                    <strong>Shopping Cart</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CART HEADING -->
+        <section class="cart-heading-section">
+
+            <div class="container">
+
+                <div class="cart-heading">
+
+                    <div>
+
+                        <p class="section-eyebrow">YOUR SELECTION</p>
+
+                        <h1>Shopping Cart</h1>
+
+                        <p class="cart-heading-description">
+                            Review your items before proceeding.
+                        </p>
+
+                    </div>
+
+                    <a href="shop.html" class="continue-shopping-link">
+                        <span>Continue shopping</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CART CONTENT -->
+        <section class="cart-content-section">
+
+            <div class="container">
+
+                <!-- EMPTY CART -->
+                <div class="empty-cart" id="emptyCart" hidden>
+
+                    <div class="empty-cart-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M3 4H5L7.2 15.1C7.4 16.1 8.2 16.8 9.2 16.8H17.3C18.3 16.8 19.1 16.1 19.3 15.1L21 8H6"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                            <circle cx="9.5" cy="20" r="1.3" fill="currentColor"/>
+                            <circle cx="17.5" cy="20" r="1.3" fill="currentColor"/>
+                        </svg>
+
+                    </div>
+
+                    <h2>Your cart is empty</h2>
+
+                    <p>
+                        You haven't added any products to your cart yet.
+                        Explore our collection and find something you like.
+                    </p>
+
+                    <a href="shop.html" class="button button-primary">
+                        Explore Products
+                    </a>
+
+                </div>
+
+
+                <!-- CART LAYOUT -->
+                <div class="cart-layout" id="cartLayout" hidden>
+
+                    <!-- CART ITEMS -->
+                    <div class="cart-items-column">
+
+                        <div class="cart-items-heading">
+
+                            <h2>Your Items</h2>
+
+                            <span id="cartItemsCount">0 items</span>
+
+                        </div>
+
+                        <div class="cart-items-list" id="cartItemsList">
+                            <!-- Cart items generated with JavaScript -->
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDER SUMMARY -->
+                    <aside class="cart-summary">
+
+                        <div class="summary-heading">
+
+                            <span class="summary-eyebrow">YOUR ORDER</span>
+
+                            <h2>Order Summary</h2>
+
+                        </div>
+
+
+                        <div class="summary-row">
+                            <span>Items subtotal</span>
+                            <strong id="cartSubtotal">₦0</strong>
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Delivery</span>
+
+                            <span class="delivery-note">
+                                Calculated at checkout
+                            </span>
+
+                        </div>
+
+
+                        <div class="summary-divider"></div>
+
+
+                        <div class="summary-total">
+                            <span>Subtotal</span>
+                            <strong id="cartTotal">₦0</strong>
+                        </div>
+
+
+                        <p class="summary-disclaimer">
+                            Delivery charges and any applicable fees
+                            will be calculated at checkout.
+                        </p>
+
+
+                        <!-- PROCEED TO CHECKOUT -->
+                        <a
+                            href="checkout.html"
+                            class="button button-primary checkout-button"
+                            id="checkoutButton"
+                        >
+
+                            <span>Proceed to Checkout</span>
+                            <span aria-hidden="true">→</span>
+
+                        </a>
+
+
+                        <a href="shop.html" class="summary-continue-link">
+                            Continue shopping
+                        </a>
+
+
+                        <div class="cart-trust-note">
+
+                            <span aria-hidden="true">✓</span>
+
+                            <p>
+                                Your selected products are saved in your cart.
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- BRAND COLUMN -->
+                <div class="footer-brand">
+
+                    <a
+                        href="../../index.html"
+                        class="brand-logo"
+                        aria-label="TECHORA homepage"
+                    >
+
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M8 9H32V15H23V31H17V15H8V9Z" fill="currentColor"/>
+                                <path d="M8 19H14V31H8V19Z" fill="currentColor" opacity="0.45"/>
+                            </svg>
+                        </span>
+
+                        <span class="brand-wordmark">
+                            TECHORA<span>.</span>
+                        </span>
+
+                    </a>
+
+                    <p class="footer-description">
+                        Technology. Simplified.
+                        Quality devices, dependable repairs
+                        and better everyday technology.
+                    </p>
+
+                    <span class="footer-brand-caption">
+                        TECHNOLOGY RETAIL & DEVICE CARE
+                    </span>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="../../index.html">Home</a>
+                    <a href="shop.html">Shop all products</a>
+                    <a href="compare.html">Compare Products</a>
+                    <a href="about.html">About TECHORA</a>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+                <div class="footer-column">
+
+                    <h3>Customer Care</h3>
+
+                    <a href="orders.html">My Orders</a>
+                    <a href="repair.html">Repair Centre</a>
+                    <a href="repair-tracking.html">Track a Repair</a>
+                    <a href="../customer/repairs.html">My Repair Bookings</a>
+                    <a href="support.html">Contact Support</a>
+
+                </div>
+
+
+                <!-- MY ACCOUNT -->
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <a href="../customer/login.html">Sign In</a>
+                    <a href="../customer/register.html">Create Account</a>
+                    <a href="../customer/dashboard.html">My Dashboard</a>
+                    <a href="cart.html">Shopping Cart</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> TECHORA.
+                    Portfolio demonstration project.
+                </p>
+
+                <p>
+                    Technology. Simplified.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../../JS/data/products.js" defer></script>
+    <script src="../../JS/public/cart.js" defer></script>
+
+</body>
+</html>
