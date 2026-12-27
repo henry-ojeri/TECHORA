@@ -1134,3 +1134,14 @@ html:not([data-theme="dark"]) .dashboard-theme-toggle .moon-icon {
     }
 
 }
+
+/* TECHORA LOGO COLOUR FIX */
+
+.brand-mark {
+    background: #C6F36A !important;
+    color: #191D23 !important;
+}
+
+.brand-mark svg path {
+    fill: #191D23 !important;
+}

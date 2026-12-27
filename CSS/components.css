@@ -34,6 +34,10 @@
     display: block;
 }
 
+.brand-mark svg path {
+    fill: currentColor;
+}
+
 .brand-wordmark {
     color: var(--color-text);
     font-family: var(--font-heading);
@@ -147,7 +151,9 @@
 }
 
 
-/* Header actions */
+/* ========================================
+   4. HEADER ACTIONS
+======================================== */
 
 .header-actions {
     display: flex;
@@ -173,44 +179,117 @@
 }
 
 
-/* Mobile menu button */
+/* ========================================
+   5. MOBILE MENU BUTTON
+======================================== */
 
 .menu-toggle {
     display: none;
     width: 42px;
     height: 42px;
+    padding: 0;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     border: 0;
     border-radius: 50%;
     background: transparent;
     color: var(--color-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+    background: var(--color-surface-secondary);
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 .menu-toggle span {
-    width: 20px;
+    width: 21px;
     height: 2px;
     display: block;
-    border-radius: 2px;
+    flex-shrink: 0;
+    border-radius: 10px;
     background: currentColor;
+    transform-origin: center;
     transition:
         transform 0.25s ease,
+        opacity 0.2s ease,
         width 0.25s ease;
 }
 
 .menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(4px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
 }
 
 .menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-4px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 
 /* ========================================
-   4. BUTTONS
+   6. MOBILE NAVIGATION
+======================================== */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        position: relative;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-background);
+        box-shadow: 0 14px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .main-nav.is-open,
+    .main-nav.active,
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .main-nav a::after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+}
+
+
+/* ========================================
+   7. BUTTONS
 ======================================== */
 
 .button {
@@ -265,7 +344,7 @@
 
 
 /* ========================================
-   5. SECTION HEADINGS
+   8. SECTION HEADINGS
 ======================================== */
 
 .section-heading {
@@ -303,7 +382,7 @@
 
 
 /* ========================================
-   6. ICON BUTTONS
+   9. ICON BUTTONS
 ======================================== */
 
 .icon-button {
@@ -338,7 +417,7 @@
 
 
 /* ========================================
-   7. THEME TOGGLE
+   10. THEME TOGGLE
 ======================================== */
 
 .theme-toggle svg {
@@ -364,7 +443,7 @@
 
 
 /* ========================================
-   8. CART
+   11. CART
 ======================================== */
 
 .cart-button {
@@ -399,7 +478,7 @@
 
 
 /* ========================================
-   9. PRODUCT CARDS
+   12. PRODUCT CARDS
 ======================================== */
 
 .product-card {
@@ -527,26 +606,34 @@
 
 
 /* ========================================
-   10. SITE FOOTER
+   13. SITE FOOTER
 ======================================== */
 
 .site-footer {
-    padding-top: 75px;
+    padding-top: 76px;
     background: #191D23;
     color: #FFFFFF;
+    font-family: var(--font-body);
 }
 
 .site-footer p {
+    margin: 0;
     color: #AEB5BE;
 }
 
 .site-footer a {
     color: #AEB5BE;
+    text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .site-footer a:hover {
     color: var(--color-primary);
+}
+
+.site-footer .brand-logo {
+    display: inline-flex;
+    align-items: center;
 }
 
 .site-footer .brand-wordmark {
@@ -560,20 +647,21 @@
 
 .footer-main {
     display: grid;
-    grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
-    gap: 55px;
-    padding-bottom: 65px;
+    grid-template-columns: minmax(240px, 1.7fr) repeat(3, minmax(130px, 1fr));
+    gap: 48px;
+    padding-bottom: 64px;
 }
 
 .footer-brand-column {
-    max-width: 300px;
+    max-width: 310px;
 }
 
 .footer-brand-column > p {
-    max-width: 280px;
-    margin-top: 20px;
+    max-width: 290px;
+    margin-top: 19px;
     font-size: 0.84rem;
-    line-height: 1.9;
+    font-weight: 400;
+    line-height: 1.85;
 }
 
 .footer-column {
@@ -584,20 +672,25 @@
 }
 
 .footer-column h3 {
-    margin-bottom: 8px;
+    margin: 0 0 8px;
     color: #FFFFFF;
-    font-size: 0.91rem;
-    letter-spacing: 0;
+    font-family: var(--font-heading);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
 }
 
 .footer-column a,
 .footer-column p {
+    font-family: var(--font-body);
     font-size: 0.79rem;
-    line-height: 1.7;
+    font-weight: 400;
+    line-height: 1.65;
 }
 
 .footer-bottom {
-    min-height: 70px;
+    min-height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -607,11 +700,12 @@
 
 .footer-bottom p {
     font-size: 0.73rem;
+    line-height: 1.6;
 }
 
 
 /* ========================================
-   11. CART ANIMATION
+   14. CART ANIMATION
 ======================================== */
 
 .cart-button.is-bouncing {
@@ -634,10 +728,11 @@
 
 
 /* ========================================
-   12. RESPONSIVE COMPONENTS
+   15. RESPONSIVE COMPONENTS
 ======================================== */
 
 @media (max-width: 1000px) {
+
     .header-container {
         gap: 20px;
     }
@@ -647,18 +742,20 @@
     }
 
     .footer-main {
-        grid-template-columns: 1.5fr 1fr 1fr;
-        gap: 40px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px 32px;
     }
 
     .footer-brand-column {
         grid-column: 1 / -1;
-        max-width: 400px;
+        max-width: 460px;
     }
+
 }
 
 
 @media (max-width: 768px) {
+
     .header-container {
         min-height: 72px;
         gap: 12px;
@@ -714,16 +811,18 @@
 
     .footer-main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 38px 30px;
+        gap: 38px 28px;
     }
 
     .footer-brand-column {
         grid-column: 1 / -1;
     }
+
 }
 
 
 @media (max-width: 520px) {
+
     .announcement-bar {
         flex-wrap: wrap;
         gap: 3px 7px;
@@ -780,46 +879,67 @@
     }
 
     .footer-main {
-        gap: 35px 20px;
-        padding-bottom: 45px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 34px 20px;
+        padding-bottom: 42px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
     }
 
     .footer-brand-column > p {
-        font-size: 0.8rem;
+        max-width: 310px;
+        font-size: 0.81rem;
+        line-height: 1.8;
+    }
+
+    .footer-column {
+        gap: 12px;
     }
 
     .footer-column h3 {
-        font-size: 0.85rem;
+        margin-bottom: 5px;
+        font-size: 0.84rem;
     }
 
     .footer-column a,
     .footer-column p {
-        font-size: 0.74rem;
+        font-size: 0.75rem;
+        line-height: 1.7;
     }
 
     .footer-bottom {
         align-items: flex-start;
         flex-direction: column;
         justify-content: center;
-        gap: 5px;
-        padding-block: 18px;
+        gap: 6px;
+        padding-block: 17px;
     }
+
+    .footer-bottom p {
+        font-size: 0.71rem;
+    }
+
 }
 
 
 /* ========================================
-   13. REDUCED MOTION
+   16. REDUCED MOTION
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .site-header *,
     .site-footer *,
     .button,
     .icon-button,
-    .product-image img {
+    .product-image img,
+    .menu-toggle span {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
+
 }
